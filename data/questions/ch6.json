@@ -1,0 +1,287 @@
+[
+  {
+    "id": "ch6-001",
+    "lo": "AI-6.1.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A team is worried that a newly updated model performs worse than the version it replaces. Which test does the syllabus pair with this risk?",
+    "options": [
+      "Fuzz testing",
+      "A/B testing",
+      "Model documentation review",
+      "Side-effects testing"
+    ],
+    "answer": 1,
+    "explain": "Updates that decrease ML functional performance are mitigated by A/B testing, which compares the new variant with the previous one. Fuzz testing (A) targets robustness to unexpected input. Documentation review (C) targets poor documentation. Side-effects testing (D) targets unwanted side effects of the model."
+  },
+  {
+    "id": "ch6-002",
+    "lo": "AI-6.1.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "An updated model is deployed and fails immediately on start-up. Which test is the syllabus's mitigation for this risk?",
+    "options": [
+      "Drift testing",
+      "Metamorphic testing",
+      "Reward hacking testing",
+      "Smoke testing"
+    ],
+    "answer": 3,
+    "explain": "An updated model that causes an immediate failure on deployment is mitigated by smoke testing. Drift testing (A) looks for changes in data or concepts over time. Metamorphic testing (B) checks relations between outputs. Reward hacking testing (C) checks that a model is not gaming its reward."
+  },
+  {
+    "id": "ch6-003",
+    "lo": "AI-6.1.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Why is reviewing documentation especially important for ML models, compared with conventional software?",
+    "options": [
+      "ML models never change after release, so the documentation never goes out of date.",
+      "Documentation reviews replace the need for any dynamic testing.",
+      "Models are machine-generated black boxes that depend on their data and are updated often, so documentation is the main way to understand and trust them.",
+      "Regulators do not look at ML documentation."
+    ],
+    "answer": 2,
+    "explain": "Because the model's internals cannot be inspected like source code, and models depend on data and change often, documentation becomes the main tool for developers, testers and regulators. Models are frequently updated (A). Reviews complement dynamic testing rather than replace it (B). Regulation such as the EU AI Act increasingly requires clear documentation, and high-risk systems may need to pass a documentation audit (D)."
+  },
+  {
+    "id": "ch6-004",
+    "lo": "AI-6.1.2",
+    "k": "K2",
+    "level": "easy",
+    "stem": "Which documentation format briefly summarises what a model is meant to be used for, how it performed when evaluated, and its ethical points?",
+    "options": [
+      "A Model Card",
+      "A Datasheet for Datasets",
+      "A test log",
+      "A confusion matrix"
+    ],
+    "answer": 0,
+    "explain": "A Model Card is a brief summary of what a model is for, how it performed in evaluation, and the ethical issues to consider. Datasheets for Datasets (B) describe datasets: motivation, composition, collection and uses. A test log (C) records test execution. A confusion matrix (D) summarises classification results."
+  },
+  {
+    "id": "ch6-005",
+    "lo": "AI-6.1.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "An acceptance criterion states a required accuracy with a margin of error and a confidence level. If the team runs more tests while keeping the confidence level fixed, what happens?",
+    "options": [
+      "The confidence level falls.",
+      "The margin of error gets smaller, so the result becomes more precise.",
+      "The required accuracy goes up.",
+      "Nothing changes; the number of tests does not matter."
+    ],
+    "answer": 1,
+    "explain": "With more tests, fixing the confidence level makes the margin of error smaller (more precise); fixing the margin of error instead raises the confidence level (more certain). The confidence level does not fall (A). The required accuracy is set by the criterion, not by the number of tests (C). The number of tests matters a great deal (D)."
+  },
+  {
+    "id": "ch6-006",
+    "lo": "AI-6.1.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "How should the result of ML functional performance testing of a probabilistic model be reported?",
+    "options": [
+      "As \"passed\" or \"failed\" only",
+      "As the number of tests run, without results",
+      "As the training accuracy",
+      "With statistical confidence, for example \"accuracy 94% ±4% at 95% confidence\""
+    ],
+    "answer": 3,
+    "explain": "Results are interpreted and reported with statistical confidence, so stakeholders see the likely range of real-world performance. A plain pass or fail (A) hides that range. The number of tests alone (B) says nothing about performance. Training accuracy (C) is not measured on the independent test dataset."
+  },
+  {
+    "id": "ch6-007",
+    "lo": "AI-6.1.4",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Testers have no access to a model's internals. They build a similar model they can inspect, craft adversarial examples on it, and then use those examples on the real model. What property are they relying on?",
+    "options": [
+      "Transferability: equivalent models tend to share decision boundaries.",
+      "Monotonicity",
+      "Concept drift",
+      "Inter-annotator agreement"
+    ],
+    "answer": 0,
+    "explain": "This black-box approach assumes adversarial examples transfer between equivalent models because they share classification boundaries. Monotonicity (B) is a kind of metamorphic relation. Concept drift (C) is a change in the input-output relationship over time. Inter-annotator agreement (D) measures label consistency."
+  },
+  {
+    "id": "ch6-008",
+    "lo": "AI-6.1.4",
+    "k": "K2",
+    "level": "easy",
+    "stem": "What is an adversarial example?",
+    "options": [
+      "A training example with a missing label",
+      "A test case written by a red team for a chatbot policy",
+      "An input with a small, often imperceptible change that makes the model predict wrongly",
+      "An example where the model is very confident and correct"
+    ],
+    "answer": 2,
+    "explain": "Adversarial examples are slightly modified inputs, often with changes people cannot see, that cause a wrong prediction. A missing label (A) is a data quality problem. Red-team prompts (B) can include attacks but are not the definition. A confident correct prediction (D) is the opposite."
+  },
+  {
+    "id": "ch6-009",
+    "lo": "AI-6.1.5",
+    "k": "K3",
+    "level": "medium",
+    "stem": "A model predicts the market value of a used car. Which metamorphic relation is valid for deriving follow-up tests from a passed source test?",
+    "options": [
+      "If the mileage is increased and nothing else changes, the predicted value should not increase.",
+      "If the mileage is increased, the predicted value must be exactly €1,000 lower.",
+      "The predicted value should always equal the asking price in the training data.",
+      "If the colour is changed, the predicted value must double."
+    ],
+    "answer": 0,
+    "explain": "A metamorphic relation describes how a change in the input should be reflected in the output, here a direction (monotonicity): more mileage should not raise the value. Demanding an exact amount (B) is an absolute expected value, which MT avoids needing. Matching training prices (C) is not a relation between source and follow-up tests. Doubling on a colour change (D) is not a property the function should have."
+  },
+  {
+    "id": "ch6-010",
+    "lo": "AI-6.1.5",
+    "k": "K3",
+    "level": "medium",
+    "stem": "A speech-to-text model correctly transcribes a recording (the source test). Which follow-up test applies an invariance relation?",
+    "options": [
+      "Play a completely different recording and expect the same text.",
+      "Play the recording at a slightly lower volume and expect the same text.",
+      "Play the recording backwards and expect the text reversed.",
+      "Remove half of the recording and expect the same text."
+    ],
+    "answer": 1,
+    "explain": "Invariance means the output should stay the same under a change that should not matter; a small volume change should not alter the words. A different recording (A) is not a follow-up of the source test. Reversed audio (C) does not give reversed text, so that relation is invalid. Cutting half the audio (D) removes words, so the output should change."
+  },
+  {
+    "id": "ch6-011",
+    "lo": "AI-6.1.5",
+    "k": "K3",
+    "level": "hard",
+    "stem": "A team's metamorphic relations all pass, but each relation ignores how two input variables interact. What does the syllabus warn about this?",
+    "options": [
+      "Passing relations prove the system is free of defects.",
+      "Metamorphic testing can only be used for non-functional testing.",
+      "Relations must be derived from the model's source code only.",
+      "Incorrect or incomplete relations can give false confidence, and MT does not find every absolute error, so other techniques are still needed."
+    ],
+    "answer": 3,
+    "explain": "Wrong or incomplete MRs, for example ones that overlook complex interactions between variables, can give false confidence, and MT finds relational flaws but not all absolute errors. Passing relations do not prove the absence of defects (A). MT applies to functional and non-functional testing (B). MRs come from domain knowledge, requirements or domain properties such as laws of physics (C)."
+  },
+  {
+    "id": "ch6-012",
+    "lo": "AI-6.1.7",
+    "k": "K2",
+    "level": "medium",
+    "stem": "After a change in regulations, a type of transaction that used to be low-risk must now be treated as high-risk, and the fraud model's accuracy drops. What has happened?",
+    "options": [
+      "Data drift",
+      "Overfitting",
+      "Concept drift",
+      "Underfitting"
+    ],
+    "answer": 2,
+    "explain": "When the relationship between input and correct output changes, so the learned patterns no longer reflect reality, that is concept drift. Data drift (A) is a change in the statistical properties of the input data itself. Overfitting (B) and underfitting (D) are training outcomes, not changes over time."
+  },
+  {
+    "id": "ch6-013",
+    "lo": "AI-6.1.7",
+    "k": "K2",
+    "level": "hard",
+    "stem": "A team has no current ground truth for its live model but wants to detect drift. What can it do?",
+    "options": [
+      "Nothing; drift cannot be detected without user feedback.",
+      "Use static drift testing: compare the distributions of the inputs and predicted outputs over time, for example with a Kolmogorov-Smirnov test.",
+      "Use dynamic drift testing based on user ratings.",
+      "Retrain the model every day so that drift cannot happen."
+    ],
+    "answer": 1,
+    "explain": "Static drift testing does not depend on ground truth; a significant change in the input or output distributions indicates drift. It can be detected without feedback (A). Dynamic drift testing (C) needs feedback as the current ground truth. Retraining (D) is a response to drift, not a test for it."
+  },
+  {
+    "id": "ch6-014",
+    "lo": "AI-6.1.8",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A model scores 97% accuracy on the validation dataset but only 81% on a separate test dataset that includes some unusual examples. What does this suggest?",
+    "options": [
+      "Underfitting",
+      "A right-fitted model",
+      "Data provenance problems",
+      "Overfitting"
+    ],
+    "answer": 3,
+    "explain": "Performing much worse on an independent test dataset than on validation data suggests the model learned the training data too closely and generalises badly: overfitting. Underfitting (A) shows poor results on both training and validation data. A right-fitted model (B) would perform similarly. Provenance (C) concerns where data came from."
+  },
+  {
+    "id": "ch6-015",
+    "lo": "AI-6.1.8",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A model's learning curves show training and validation error both staying high, close together, and hardly improving as training continues. What does this indicate?",
+    "options": [
+      "Underfitting",
+      "Overfitting",
+      "Concept drift",
+      "An adversarial attack"
+    ],
+    "answer": 0,
+    "explain": "Training and validation errors that stay high, close together and barely improve indicate underfitting: the model is too simple or the data lacks the needed features. Overfitting (B) shows low training error but worse results on new data. Concept drift (C) happens in operation. An adversarial attack (D) is about crafted inputs."
+  },
+  {
+    "id": "ch6-016",
+    "lo": "AI-6.1.9",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A self-learning recommendation system changes itself. Automated tests are run, and the result is compared with how the system performed before the change. If it is not better, the change is rolled back. Which approach is this?",
+    "options": [
+      "Back-to-back testing with an independent pseudo-oracle",
+      "Metamorphic testing",
+      "A/B testing",
+      "Adversarial testing"
+    ],
+    "answer": 2,
+    "explain": "Comparing the system's characteristics before and after a change, and keeping only improvements, is A/B testing applied to a self-learning system. Back-to-back testing (A) compares with a separately built pseudo-oracle to find defects. Metamorphic testing (B) uses relations between test cases. Adversarial testing (D) uses crafted inputs to cause wrong predictions."
+  },
+  {
+    "id": "ch6-017",
+    "lo": "AI-6.1.9",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which statement about A/B testing of ML systems is correct?",
+    "options": [
+      "It generates the test cases automatically.",
+      "It needs agreed acceptance criteria, such as performance metrics, and uses statistics over many runs to decide which variant is better.",
+      "It requires a pseudo-oracle built by an independent team.",
+      "It can only be used for simple classifiers."
+    ],
+    "answer": 1,
+    "explain": "A/B testing is statistical, needs agreed criteria such as ML functional performance metrics, and determines whether the new variant is as good or better. It does not generate test cases (A). An independent pseudo-oracle (C) belongs to back-to-back testing. It also works for complex systems such as city transport routing (D)."
+  },
+  {
+    "id": "ch6-018",
+    "lo": "AI-6.1.10",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Why should the pseudo-oracle in back-to-back testing ideally not share components with the system under test?",
+    "options": [
+      "Shared components make the tests run too slowly.",
+      "Shared components are not allowed by the EU AI Act.",
+      "The pseudo-oracle must meet stricter non-functional requirements.",
+      "Both could contain the same defect, so their outputs would match even when both are wrong."
+    ],
+    "answer": 3,
+    "explain": "If both systems share a component, a shared defect can make their outputs agree while both are wrong, a real risk with widely reused open-source AI components. Speed (A) is not the reason. The EU AI Act (B) has no such rule. The pseudo-oracle only needs matching functional behaviour, not the same non-functional qualities (C)."
+  },
+  {
+    "id": "ch6-019",
+    "lo": "AI-6.1.10",
+    "k": "K2",
+    "level": "easy",
+    "stem": "What does back-to-back testing need to be prepared in advance?",
+    "options": [
+      "Only test inputs, because the pseudo-oracle provides the outputs to compare against",
+      "Expected results for every test case",
+      "A labelled training dataset for the pseudo-oracle only",
+      "A list of metamorphic relations"
+    ],
+    "answer": 0,
+    "explain": "Back-to-back testing needs only inputs, which can come from existing suites or be generated from training data; the pseudo-oracle supplies the comparison. Expected results (B) are not needed, which is its main benefit. Training data for the pseudo-oracle (C) is not what the testing itself requires. Metamorphic relations (D) belong to metamorphic testing."
+  }
+]

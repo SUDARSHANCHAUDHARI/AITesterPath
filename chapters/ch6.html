@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chapter 6: Model testing for ML systems, CT-AI v2.0 study notes | AITesterPath</title>
+  <meta name="description" content="CT-AI v2.0 Chapter 6 in plain language: ML model risks, model documentation review, statistical performance testing, adversarial testing, metamorphic testing with worked relations, drift, overfitting and underfitting, A/B and back-to-back testing.">
+  <meta name="theme-color" content="#1b4a6b">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../">AITesterPath</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Chapters</a></li>
+        <li><a href="../start-here.html">Start here</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>Chapter 6: Model Testing for Machine Learning Systems</h1>
+    <p class="lede">The techniques for testing the model itself: which test answers which risk, reviewing model documentation, measuring performance with statistics, attacking the model, metamorphic testing, drift, overfitting and underfitting, and comparing versions. About 225 minutes in the syllabus.</p>
+    <p><a class="button" href="../practice.html?ch=6">Practise Chapter 6</a></p>
+
+    <nav aria-label="Topics in this chapter">
+      <ol>
+        <li><a href="#s6-1-1">Model risks and mitigations</a></li>
+        <li><a href="#s6-1-2">Model documentation and review</a></li>
+        <li><a href="#s6-1-3">Statistical performance testing</a></li>
+        <li><a href="#s6-1-4">Adversarial testing</a></li>
+        <li><a href="#s6-1-5">Metamorphic testing</a></li>
+        <li><a href="#s6-1-7">Drift testing</a></li>
+        <li><a href="#s6-1-8">Overfitting and underfitting</a></li>
+        <li><a href="#s6-1-9">A/B testing</a></li>
+        <li><a href="#s6-1-10">Back-to-back testing</a></li>
+        <li><a href="#hands-on">Hands-on exercise</a></li>
+      </ol>
+    </nav>
+
+    <section id="s6-1-1" data-section="6.1.1">
+      <h2>Model risks and mitigations</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.1 · AI-6.1.1 (K2)</p>
+      <p>Model risks are functional (bias, overfitting, adversarial weakness), non-functional (robustness, performance efficiency) and about deployment. Each has a matching test:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Risk</th><th scope="col">Test that mitigates it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Biased or unfair model</td><td>Testing for bias</td></tr>
+            <tr><td>Unethical model</td><td>Ethical system testing</td></tr>
+            <tr><td>Adversarial examples; weak robustness to unexpected input</td><td>Adversarial testing (and fuzz testing for unexpected input)</td></tr>
+            <tr><td>Overfitted or underfitted model</td><td>Testing for overfitting and underfitting</td></tr>
+            <tr><td>Unacceptable data or concept drift</td><td>Drift testing</td></tr>
+            <tr><td>Side effects; reward hacking</td><td>Side-effects testing; reward hacking testing</td></tr>
+            <tr><td>Defects in the model's API</td><td>API testing</td></tr>
+            <tr><td>Missing required performance (accuracy, recall…)</td><td>ML functional performance testing</td></tr>
+            <tr><td>Functional or non-functional incorrectness</td><td>Metamorphic testing</td></tr>
+            <tr><td>Test oracle problem</td><td>Metamorphic, back-to-back and A/B testing</td></tr>
+            <tr><td>Poor system requirements</td><td>Requirements review, red teaming, exploratory testing</td></tr>
+            <tr><td>Poor performance efficiency</td><td>Performance testing</td></tr>
+            <tr><td>Poor model documentation</td><td>Model documentation review</td></tr>
+            <tr><td>Updates add defects / updates lower performance</td><td>Back-to-back testing / A/B testing</td></tr>
+            <tr><td>Updated model fails at once / causes regressions</td><td>Smoke testing / regression testing</td></tr>
+            <tr><td>Security, safety, privacy problems; harmful output</td><td>Red teaming</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s6-1-2" data-section="6.1.2">
+      <h2>Model documentation and review</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.2 · AI-6.1.2 (K2)</p>
+      <p>You cannot read a model the way you read source code: it is machine-generated, a black box, depends on its data, and changes often. So documentation is the main way developers, testers and regulators understand and trust it, tracing its behaviour, decision logic and data lineage. It is increasingly a legal need too: the EU AI Act requires transparency about decisions, limitations and interpretability, and for high-risk systems passing a documentation audit is often a condition of deployment.</p>
+      <p>Known formats: <strong>Model Cards</strong> (short summaries of intended use, evaluation results and ethical points) and <strong>Datasheets for Datasets</strong> (why a dataset exists, what is in it, how it was collected and how it may be used).</p>
+      <p>What good model documentation covers, usable as a review checklist:</p>
+      <ul>
+        <li><strong>General</strong>: identity, description, developer, version, date, contact, licence, hardware needs.</li>
+        <li><strong>Design</strong>: assumptions, technical decisions, the algorithm.</li>
+        <li><strong>Usage</strong>: intended purpose and users, primary and secondary uses, self-learning approach, bias, ethics, safety, transparency, thresholds, platform, data and concept drift.</li>
+        <li><strong>Datasets</strong>: features, sources, collection, preprocessing, labels, size, privacy, security, fairness, restrictions.</li>
+        <li><strong>Testing</strong>: the test dataset, how independent the testing was, activities (functional, adversarial…) and results.</li>
+        <li><strong>Functional</strong>: which measures are used, the thresholds, the validation dataset, and the performance actually reached.</li>
+        <li><strong>Non-functional</strong>: robustness, reliability, availability, scalability, performance efficiency, maintainability.</li>
+        <li><strong>Operational</strong>: deployment plan and environment, resources, monitoring and alerts, retraining, update and rollback, retirement, security, explainability methods.</li>
+      </ul>
+      <p>The review aims to: find gaps, errors and inconsistencies; make it clearer; improve maintainability; make sure it gives enough for testing and deployment; and check regulatory requirements are met.</p>
+    </section>
+
+    <section id="s6-1-3" data-section="6.1.3">
+      <h2>Statistical performance testing</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.3 · AI-6.1.3 (K2)</p>
+      <p>ML functional performance testing measures accuracy, precision, recall, F1 and so on against the acceptance criteria. For a probabilistic system one pass or fail means little, so performance is measured statistically over a large, representative dataset.</p>
+      <p>That needs <strong>acceptance criteria written in statistical terms</strong>: a metric, a <strong>margin of error (MoE)</strong> and a <strong>confidence level (CL)</strong>. From these you can work out the minimum number of tests. Running more tests lets you either keep the CL and shrink the MoE (a more <em>precise</em> result) or keep the MoE and raise the CL (a more <em>certain</em> result).</p>
+      <p><strong>The syllabus example, summarised:</strong> for "98% accuracy, ±4%, at 95% confidence", about 601 tests are needed if you assume nothing about the true accuracy, and at least 589 must pass. If accuracy really is around 98%, uncertainty shrinks faster: the full 601 tests would give roughly ±1.1%, and <strong>sequential testing</strong>, which analyses results as they come in and stops once the evidence is enough, could reach ±4% after about 170 tests. A safety-critical "99% reliability at 95% confidence" needs 299 tests, every one passing.</p>
+      <div class="notice">
+        <p><strong>Exam tip:</strong> the syllabus says you will not have to calculate sample sizes or margins of error. Understand the ideas: more tests mean more precision or more certainty, and results are reported as a range with a confidence level.</p>
+      </div>
+      <p>The test dataset must be large, completely separate from the training and validation data, and representative of real inputs. Tests run in a framework that can do the statistics, and the result is reported with its confidence, for example "accuracy 94% ±4% at 95% confidence", not as a simple pass ratio. That tells stakeholders the likely range in real use so they can decide whether to deploy.</p>
+    </section>
+
+    <section id="s6-1-4" data-section="6.1.4">
+      <h2>Adversarial testing</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.4 · AI-6.1.4 (K2)</p>
+      <p>Adversarial testing feeds the model inputs with small changes, often invisible to people, designed to make it predict wrongly. Inputs that succeed are <strong>adversarial examples</strong>, usually slightly altered real inputs. Finding them lets developers add safeguards and make the model more robust, whether against accidental adversarial examples or deliberate <strong>adversarial attacks</strong>. Creating good ones is technically hard, and attack methods keep changing.</p>
+      <ul>
+        <li><strong>Black-box</strong>: no knowledge of the model's insides. Either build an equivalent model whose insides you do know, craft attacks on it, and use them on the real model, relying on <strong>transferability</strong> (similar models share decision boundaries); or use brute force, running huge numbers of tests hoping some hit.</li>
+        <li><strong>White-box</strong>: knowing the architecture, parameters and training makes crafting attacks easier.</li>
+        <li>Either way, by hand or with algorithms that generate many variations automatically.</li>
+      </ul>
+    </section>
+
+    <section id="s6-1-5" data-section="6.1.5">
+      <h2>Metamorphic testing</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.5 · AI-6.1.5 (K3)</p>
+      <p>In <strong>metamorphic testing (MT)</strong> you take a <strong>source test case</strong>, usually one that has passed, and change it to create <strong>follow-up test cases</strong>. The change follows a <strong>metamorphic relation (MR)</strong>: a rule, based on a property the function must have, saying how a change to the input should change the expected output.</p>
+      <p>MRs usually check one of three things:</p>
+      <ul>
+        <li><strong>Consistency</strong>: related inputs give matching outputs.</li>
+        <li><strong>Monotonicity</strong>: the output moves in a known direction as an input moves.</li>
+        <li><strong>Invariance</strong>: the output stays the same under a change that should not matter.</li>
+      </ul>
+      <p>MT works for most test objects, functional and non-functional. It is chosen when there are no reliable expected results (the model is opaque or the data is huge), when the system is a black box, or when checking relationships between outputs is enough. You check the relationships between outputs, not their exact values. It has been used on image recognition, search engines, route planning and voice recognition.</p>
+      <p>Derive MRs from domain knowledge, requirements or known properties such as laws of physics. Validate them by expert review, by running them on reference models, and by checking they cover edge cases. A wrong or incomplete set of MRs gives false confidence, and MT finds broken relationships but not every absolute error, so combine it with other techniques.</p>
+      <h3>Applying it: worked relations</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">System</th><th scope="col">Source test</th><th scope="col">Follow-up and relation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>House-price predictor</td><td>A 3-bedroom house, predicted price P</td><td>Same house with a 4th bedroom: price should be ≥ P (monotonicity)</td></tr>
+            <tr><td>Image classifier</td><td>A photo classified as "dog"</td><td>Same photo, slightly brighter or mirrored: still "dog" (invariance)</td></tr>
+            <tr><td>Route planner</td><td>Shortest route from A to C is D km long</td><td>Shortest route from C to A where every road is two-way: also D km (consistency)</td></tr>
+            <tr><td>Life-expectancy model</td><td>A person's predicted age at death</td><td>Same person who smokes more: prediction should not rise (monotonicity, the syllabus's own example)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s6-1-7" data-section="6.1.7">
+      <h2>Drift testing</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.7 · AI-6.1.7 (K2)</p>
+      <ul>
+        <li><strong>Data drift</strong>: the live input data changes statistically, for example because of changing user behaviour or the seasons. A spam filter meeting new kinds of phishing it never saw in training.</li>
+        <li><strong>Concept drift</strong>: the link between input and correct output changes, so what the model learned no longer matches reality. After a new financial rule, a transaction type that was low-risk is now high-risk.</li>
+      </ul>
+      <p>Two ways to test for it in live systems:</p>
+      <ul>
+        <li><strong>Dynamic drift testing</strong> uses user feedback as the current ground truth, compares it with the model's output, and checks the difference against a threshold. Feedback can be direct (a user rates a film recommendation) or indirect (what they actually go on to watch).</li>
+        <li><strong>Static drift testing</strong> needs no ground truth: it compares the distributions of the inputs and of the predicted outputs over time, for example with a Kolmogorov-Smirnov test. A significant change in either signals drift.</li>
+      </ul>
+    </section>
+
+    <section id="s6-1-8" data-section="6.1.8">
+      <h2>Overfitting and underfitting</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.8 · AI-6.1.8 (K2)</p>
+      <p>A model can be overfitted, underfitted or "right-fitted". Test for the first two during training, evaluation and tuning.</p>
+      <ul>
+        <li><strong>Overfitting</strong>: the model has learned the training data too well, including its noise, so it generalises badly to new data. Detect it by testing on a separate test dataset not used in training, including some unusual examples. Performing much worse on the test data than on the validation data suggests overfitting.</li>
+        <li><strong>Underfitting</strong>: the model is too simple, or the training data lacks features that carry the important relationship, so performance is poor on <em>both</em> training and validation data. Detect it by consistently low accuracy, precision, recall or F1 on both, or by learning curves where training and validation error stay high, stay close together and barely improve.</li>
+      </ul>
+    </section>
+
+    <section id="s6-1-9" data-section="6.1.9">
+      <h2>A/B testing</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.9 · AI-6.1.9 (K2)</p>
+      <p>A/B testing compares how two variants, A and B, respond to the same inputs to decide which is better. It is statistical, needing results from many runs. The classic example: half a mailing list gets offer A, half gets offer B, and the better response wins. Web companies do this live, sending different users to different versions.</p>
+      <ul>
+        <li>It eases the test oracle problem by using the existing system as a partial oracle.</li>
+        <li>It does not create test cases or say how to design them, though real operational inputs are often used.</li>
+        <li>For AI updates, with agreed acceptance criteria such as performance metrics, it checks the new variant does at least as well as the old. That works for a simple classifier or something as complex as a city transport routing system (for example comparing average commute times in two consecutive weeks).</li>
+        <li>For self-learning systems: after each change run automated tests, compare with before, keep the change if it is better, otherwise roll back.</li>
+        <li>Common statistical tests: t-test, z-test, chi-squared, Mann-Whitney U.</li>
+      </ul>
+    </section>
+
+    <section id="s6-1-10" data-section="6.1.10">
+      <h2>Back-to-back testing</h2>
+      <p class="question-ref">Syllabus v2.0 §6.1.10 · AI-6.1.10 (K2)</p>
+      <p>Back-to-back testing runs the same inputs through the system under test and an alternative version, the <strong>pseudo-oracle</strong>, and compares the outputs. The pseudo-oracle can be an existing system or one built for testing (which costs money).</p>
+      <ul>
+        <li>The two should <strong>not share components</strong>, or they may share a defect and agree while both are wrong, a real risk given how much reusable open-source AI is used. So the pseudo-oracle is often built by a different, ideally independent team, perhaps with a different framework, algorithm or settings. Conventional software solving the same problem can also serve.</li>
+        <li>For functional testing the pseudo-oracle only needs the same functional behaviour, not the same performance or other non-functional qualities, which can make it cheaper.</li>
+        <li>You only need inputs, not expected results. They can come from existing tests such as a regression suite, or be generated from training data, so very many tests can run if execution is automated.</li>
+        <li>Especially useful when moving a model to a new environment, such as development to production, and good at exposing subtle defects across edge cases and unusual inputs.</li>
+      </ul>
+      <div class="notice">
+        <p><strong>Exam tip:</strong> A/B testing compares two variants of the same system with performance metrics and statistics to decide which is better. Back-to-back testing compares outputs with a pseudo-oracle to find defects.</p>
+      </div>
+    </section>
+
+    <section id="hands-on" data-section="6.1.6">
+      <h2>Hands-on exercise</h2>
+      <p>§6.1.6 is a practical exercise done in a training course, not tested by multiple-choice questions: derive several MRs for an ML system (some where source and follow-up should give the same result, some where they should differ), create source tests, derive follow-up tests from them, and run them. It also reminds you of MT's limits when you have no passed source tests.</p>
+    </section>
+
+    <h2>Key points</h2>
+    <ul>
+      <li>Match each model risk to its test; the oracle problem is helped by metamorphic, back-to-back and A/B testing.</li>
+      <li>Model documentation is the main window into a black-box model; review it against a checklist.</li>
+      <li>Performance criteria for probabilistic systems need a metric, a margin of error and a confidence level.</li>
+      <li>Adversarial testing can be black-box (equivalent model and transferability, or brute force) or white-box.</li>
+      <li>Metamorphic testing: source test + metamorphic relation → follow-up tests; check consistency, monotonicity, invariance.</li>
+      <li>Data drift changes the inputs; concept drift changes what is correct. Dynamic drift testing needs feedback; static does not.</li>
+      <li>Overfitting: much worse on test data. Underfitting: poor on training and validation data alike.</li>
+    </ul>
+
+    <p><a class="button" href="../practice.html?ch=6">Practise Chapter 6</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial study notes based on the ISTQB® CT-AI Syllabus v2.0. Not affiliated with ISTQB. The ISTQB® name is a registered trademark of the International Software Testing Qualifications Board.</p>
+    <p><a href="../start-here.html">Start here</a> · <a href="../privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>
