@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chapter 2: Quality characteristics for AI-based systems, CT-AI v2.0 study notes | AITesterPath</title>
+  <meta name="description" content="CT-AI v2.0 Chapter 2 in plain language: the AI-specific quality characteristics of ISO/IEC 25059, the safety challenges of AI, and how to write acceptance criteria for AI-based systems.">
+  <meta name="theme-color" content="#1b4a6b">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../">AITesterPath</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Chapters</a></li>
+        <li><a href="../start-here.html">Start here</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>Chapter 2: Quality Characteristics for AI-Based Systems</h1>
+    <p class="lede">The extra quality characteristics that apply to AI, why AI makes safety harder, and what acceptance criteria look like when "always correct" is not possible. About 45 minutes in the syllabus.</p>
+    <p><a class="button" href="../practice.html?ch=2">Practise Chapter 2</a></p>
+
+    <nav aria-label="Topics in this chapter">
+      <ol>
+        <li><a href="#s2-1-1">AI-specific quality characteristics</a></li>
+        <li><a href="#s2-1-2">AI and safety</a></li>
+        <li><a href="#s2-2-1">Acceptance criteria for AI-based systems</a></li>
+      </ol>
+    </nav>
+
+    <section id="s2-1-1" data-section="2.1.1">
+      <h2>AI-specific quality characteristics</h2>
+      <p class="question-ref">Syllabus v2.0 §2.1.1 · AI-2.1.1 (K2)</p>
+      <p>You already know the ISO/IEC 25010 software quality model. <strong>ISO/IEC 25059</strong> extends it for AI. It looks at two views, <strong>product quality</strong> (the system itself) and <strong>quality in use</strong> (the effect on the people using it), and it adds or changes the characteristics below. For a tester they shape the test objectives, the acceptance criteria and how results are judged.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Characteristic</th><th scope="col">Where it sits</th><th scope="col">In plain words</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>AI functional correctness</td><td>Product quality (changed)</td><td>An AI system will make some mistakes. Correctness is judged by how often it is right and wrong, against an agreed limit for wrong results.</td></tr>
+            <tr><td>Functional adaptability</td><td>Product quality, under functional suitability (new)</td><td>The system adjusts by itself to changes in its environment after release.</td></tr>
+            <tr><td>User controllability</td><td>Product quality, under interaction capability (new)</td><td>A person or another external agent can step in to the system's work in good time. Interaction capability is the 2023 name for what used to be usability.</td></tr>
+            <tr><td>Transparency</td><td>Product quality (interaction capability) and quality in use (satisfaction) (new)</td><td>The right information about the system reaches the people who need it.</td></tr>
+            <tr><td>AI robustness</td><td>Product quality, under reliability (new)</td><td>The system stays as correct as it should be even when things go wrong: biased, hostile or invalid input, interference, a harsh environment, or misuse by the operator.</td></tr>
+            <tr><td>Intervenability</td><td>Product quality, under security (new)</td><td>An operator can step in quickly enough to prevent harm or danger.</td></tr>
+            <tr><td>Societal and ethical risk mitigation</td><td>Quality in use, under freedom from risk (new)</td><td>Reducing harm to society and to people: accountability, fairness and non-discrimination, privacy, safety and security, human control, human values, the law, sustainability, fair labour and more.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice">
+        <p><strong>Exam tip:</strong> user controllability and intervenability sound alike. Controllability is about a user being able to step in (interaction capability). Intervenability is about an operator stepping in in time to prevent harm (security).</p>
+      </div>
+    </section>
+
+    <section id="s2-1-2" data-section="2.1.2">
+      <h2>AI and safety</h2>
+      <p class="question-ref">Syllabus v2.0 §2.1.2 · AI-2.1.2 (K2)</p>
+      <p>A safety-related system is one that could hurt people or damage property or the environment. Building and testing such systems is hard but possible with conventional software. AI adds five extra problems:</p>
+      <ul>
+        <li><strong>Specifications.</strong> Conventional safety requirements are written for the whole system and refined until they can be coded. AI requirements often start as a vague goal, and the detail comes from the training data instead of being written down. That leaves weak traceability from requirement to implementation.</li>
+        <li><strong>Non-determinism.</strong> Many AI systems do not always behave the same way, so precise behaviour cannot be guaranteed. Even a well-tested model can surprise you because of random numbers or tiny changes in input.</li>
+        <li><strong>Self-learning.</strong> Safety is normally shown by rigorous testing before release. A system that keeps learning drifts away from the behaviour that was tested. Two defences: control how and from what data it learns, or add safety guards that stop it learning or acting unsafely, such as a moderation component that filters prompts.</li>
+        <li><strong>Explainability and transparency.</strong> For safety you need to know how and why a decision was made, and AI is often opaque. Explainable AI techniques such as LIME can give some insight, but they are not widely available and can slow the system down.</li>
+        <li><strong>Evolving regulation.</strong> Mature functional safety standards do not yet cover AI, and some forbid it. The EU AI Act treats AI used as a safety component, for example in aviation, medical devices or cars, as high-risk, with strict development and testing requirements.</li>
+      </ul>
+    </section>
+
+    <section id="s2-2-1" data-section="2.2.1">
+      <h2>Acceptance criteria for AI-based systems</h2>
+      <p class="question-ref">Syllabus v2.0 §2.2.1 · AI-2.2.1 (K2)</p>
+      <p>Acceptance criteria should cover both functional and non-functional quality. For AI they are usually <strong>statistical, probabilistic or based on a threshold</strong>, not a simple pass or fail, because an AI system is not expected to be right every time.</p>
+      <p>The syllabus gives example criteria for each characteristic above and for safety. These are our own examples of the same kind; what matters is that each one is measurable:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Characteristic</th><th scope="col">Example criterion (our own)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>AI functional correctness</td><td>The spam filter catches at least 97% of spam in the agreed test set.</td></tr>
+            <tr><td>Functional adaptability</td><td>After three new orders for winter clothing, the shop's recommendations show at least 30% winter items within the same session.</td></tr>
+            <tr><td>User controllability</td><td>A driver can take over from the parking assistant within one second of pressing the brake.</td></tr>
+            <tr><td>Transparency</td><td>The help page states which model version is live and where its documentation is.</td></tr>
+            <tr><td>AI robustness</td><td>With 10% of the sensor readings missing, accuracy drops by no more than 3 percentage points.</td></tr>
+            <tr><td>Intervenability</td><td>An operator can cancel any automated payment the model marks as high value during a 60-second window before it is sent.</td></tr>
+            <tr><td>Societal and ethical risk mitigation</td><td>Loan approval rates for applicants of different genders differ by no more than the agreed fairness threshold.</td></tr>
+            <tr><td>Safety</td><td>The non-AI parts of the system meet the required safety standard level, and any control signal outside its safe limit is corrected within 0.2 seconds.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice">
+        <p><strong>For testers:</strong> if an acceptance criterion for an AI system says "always" or "never", question it. Ask what percentage, on what data, within what time.</p>
+      </div>
+    </section>
+
+    <h2>Key points</h2>
+    <ul>
+      <li>ISO/IEC 25059 extends ISO/IEC 25010 for AI, from the views of product quality and quality in use.</li>
+      <li>New or changed: AI functional correctness, functional adaptability, user controllability, transparency, AI robustness, intervenability, and societal and ethical risk mitigation.</li>
+      <li>AI makes safety harder through vague specifications, non-determinism, self-learning, opacity and still-changing regulation.</li>
+      <li>Acceptance criteria for AI are measurable thresholds, not "always correct".</li>
+    </ul>
+
+    <p><a class="button" href="../practice.html?ch=2">Practise Chapter 2</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial study notes based on the ISTQB® CT-AI Syllabus v2.0. Not affiliated with ISTQB. The ISTQB® name is a registered trademark of the International Software Testing Qualifications Board.</p>
+    <p><a href="../start-here.html">Start here</a> · <a href="../privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>
