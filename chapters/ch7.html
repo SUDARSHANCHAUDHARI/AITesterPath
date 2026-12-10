@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chapter 7: ML development testing, CT-AI v2.0 study notes | AITesterPath</title>
+  <meta name="description" content="CT-AI v2.0 Chapter 7 in plain language: risks from ML development tools, frameworks and configuration choices, and the forms of ML deployment testing: installability, rollback, canary, shadow, model conversion, cross-device and API testing.">
+  <meta name="theme-color" content="#1b4a6b">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../">AITesterPath</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Chapters</a></li>
+        <li><a href="../start-here.html">Start here</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>Chapter 7: Machine Learning Development Testing</h1>
+    <p class="lede">Not the model this time, but the tools, settings and deployment around it: what can go wrong in development, and the kinds of testing used when a model goes live. The shortest chapter: about 30 minutes in the syllabus.</p>
+    <p><a class="button" href="../practice.html?ch=7">Practise Chapter 7</a></p>
+
+    <nav aria-label="Topics in this chapter">
+      <ol>
+        <li><a href="#s7-1-1">ML development risks and mitigations</a></li>
+        <li><a href="#s7-1-2">ML system deployment testing</a></li>
+      </ol>
+    </nav>
+
+    <section id="s7-1-1" data-section="7.1.1">
+      <h2>ML development risks and mitigations</h2>
+      <p class="question-ref">Syllabus v2.0 §7.1.1 · AI-7.1.1 (K2)</p>
+      <p>These risks come from the development tools, configuration choices and deployment mechanisms. Each has a matching test or review:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Risk</th><th scope="col">Mitigation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Library or framework APIs (such as TensorFlow or PyTorch) used wrongly</td><td>API testing</td></tr>
+            <tr><td>Poor choice of framework</td><td>Framework suitability review</td></tr>
+            <tr><td>Unfairness built into the algorithm, model or framework</td><td>Testing for bias</td></tr>
+            <tr><td>Framework installed or built wrongly</td><td>Smoke testing</td></tr>
+            <tr><td>The framework evaluates models wrongly</td><td>Review the framework's evaluation code; cross-check its results, for example against manual benchmarks</td></tr>
+            <tr><td>Framework is slow</td><td>Performance testing</td></tr>
+            <tr><td>Framework is hard to use</td><td>Usability testing</td></tr>
+            <tr><td>Defect in a library the framework uses; defective algorithm implementation</td><td>ML functional performance testing; back-to-back testing</td></tr>
+            <tr><td>Security holes in the framework</td><td>Security testing</td></tr>
+            <tr><td>Poor framework user documentation</td><td>Framework documentation review</td></tr>
+            <tr><td>Poor choice of algorithm</td><td>Algorithm suitability review; A/B testing</td></tr>
+            <tr><td>Poor choice of hyperparameters (network structure, learning rate…)</td><td>ML functional performance testing; A/B testing</td></tr>
+            <tr><td>Data split wrongly between training, validation and test sets</td><td>Data allocation review</td></tr>
+            <tr><td>Poor choice of evaluation approach (such as k-fold cross-validation); results misread because learning is random</td><td>ML functional performance testing</td></tr>
+            <tr><td>Defect introduced in deployment, for example when building a version for the target platform</td><td>Smoke testing; ML functional performance testing; A/B testing</td></tr>
+            <tr><td>Deployed model does not fit the live environment</td><td>Smoke testing; ML system deployment testing</td></tr>
+            <tr><td>Deployed model is no better than the current one</td><td>Shadow testing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s7-1-2" data-section="7.1.2">
+      <h2>ML system deployment testing</h2>
+      <p class="question-ref">Syllabus v2.0 §7.1.2 · AI-7.1.2 (K2)</p>
+      <p>When an ML system is deployed to its target, whether cloud, edge device or phone, each of these tests covers a different deployment risk:</p>
+      <ul>
+        <li><strong>Installability testing</strong>: it installs, configures and uninstalls correctly in every supported environment, including dependencies such as GPU drivers, framework compatibility and the install scripts.</li>
+        <li><strong>Rollback testing</strong>: it can go back to the last stable state after a bad or failed deployment, either just the model or the whole system including the data pipeline. Do this <em>before</em> deploying, so you know rollback works when you need it.</li>
+        <li><strong>Canary testing</strong>: release the new model to a small share of live traffic (say 5% of users) and watch real-time metrics such as latency, accuracy and error rate for regressions before rolling it out to everyone.</li>
+        <li><strong>Shadow testing</strong>: run the new model alongside the live one, sending it the same real requests, but without its answers reaching users. You compare old and new on live data at low risk and can catch problems such as performance regressions and data drift before full release.</li>
+        <li><strong>Model conversion testing</strong>: after converting the model from its training format to a deployment format, check it is still accurate enough, behaves the same, and is still efficient (inference speed, memory).</li>
+        <li><strong>Cross-device testing</strong>: it works correctly on every intended target, from phones and edge devices to cloud servers.</li>
+        <li><strong>API testing</strong>: its interfaces are well defined and follow standards, and inputs, outputs, error messages and integration with data feeds, clients and the pipeline are handled correctly.</li>
+      </ul>
+      <div class="notice">
+        <p><strong>Exam tip:</strong> canary testing exposes real users to the new model, but only a few of them. Shadow testing exposes no users: the new model's answers are compared but never served.</p>
+      </div>
+    </section>
+
+    <h2>Key points</h2>
+    <ul>
+      <li>Development risks come from frameworks, libraries, algorithm and hyperparameter choices, data allocation, evaluation and deployment.</li>
+      <li>Many are handled by reviews (framework, algorithm, data allocation, documentation) as well as by testing.</li>
+      <li>Deployment testing: installability, rollback (before deploying), canary, shadow, model conversion, cross-device and API testing.</li>
+    </ul>
+
+    <p><a class="button" href="../practice.html?ch=7">Practise Chapter 7</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial study notes based on the ISTQB® CT-AI Syllabus v2.0. Not affiliated with ISTQB. The ISTQB® name is a registered trademark of the International Software Testing Qualifications Board.</p>
+    <p><a href="../start-here.html">Start here</a> · <a href="../privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>
