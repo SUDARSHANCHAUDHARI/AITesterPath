@@ -1,0 +1,38 @@
+name: Content error
+description: A wrong answer, an unclear explanation, a wrong syllabus section, or text that looks copied
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. AITesterPath is unofficial study material, so a mistake here can
+        cost someone an exam mark. Please point to the exact place.
+  - type: input
+    id: location
+    attributes:
+      label: Where is it?
+      description: The page and topic, or the question id shown under the question (for example `ch3-014`).
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Wrong answer marked correct
+        - Explanation is wrong or unclear
+        - Wrong syllabus section or learning objective
+        - Not in Syllabus v2.0
+        - Looks copied from the syllabus or another source
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What is wrong, and what should it say?
+      description: >
+        Give the syllabus v2.0 section that supports your correction. Please do not paste
+        long passages of the syllabus or any real exam question.
+    validations:
+      required: true

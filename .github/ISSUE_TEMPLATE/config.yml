@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Content rules
+    url: https://github.com/SUDARSHANCHAUDHARI/AITesterPath/blob/main/GUARDRAILS.md
+    about: How the study notes and questions are written.
+  - name: Report a security vulnerability
+    url: https://github.com/SUDARSHANCHAUDHARI/AITesterPath/security/advisories/new
+    about: Private vulnerability reporting. Never file a security issue publicly.
