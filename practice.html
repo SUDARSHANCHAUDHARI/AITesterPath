@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Practice questions | AITesterPath</title>
+  <meta name="description" content="Free CT-AI v2.0 practice questions, one chapter at a time, with an explanation for every answer.">
+  <meta name="theme-color" content="#1b4a6b">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/sw-register.js"></script>
+  <script type="module" src="js/quiz.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="./">AITesterPath</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="./">Chapters</a></li>
+        <li><a href="start-here.html">Start here</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1 id="quiz-title">Practice questions</h1>
+    <p id="quiz-intro" class="lede">Loading the questions…</p>
+    <noscript><p class="notice">The practice questions need JavaScript. The study notes work without it.</p></noscript>
+
+    <div id="quiz"></div>
+
+    <p class="reset">
+      <button type="button" class="button secondary" id="reset" hidden>Clear my answers for this chapter</button>
+    </p>
+    <p id="reset-status" class="reset-status" role="status"></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial practice questions based on the ISTQB® CT-AI Syllabus v2.0. Not affiliated with ISTQB. These are not real exam questions. The ISTQB® name is a registered trademark of the International Software Testing Qualifications Board.</p>
+    <p><a href="start-here.html">Start here</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>
