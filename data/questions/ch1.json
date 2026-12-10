@@ -22,12 +22,12 @@
     "stem": "A vendor demonstrates a chatbot that writes code, summarises reports and answers questions on almost any subject, and markets it as general AI. How should a tester classify it?",
     "options": [
       "As general AI, because it handles many different kinds of task.",
-      "As narrow AI: even the most advanced systems today are still task-specific, and none has general intelligence.",
       "As super AI, because it works faster than any person.",
+      "As narrow AI: even the most advanced systems today are still task-specific, and none has general intelligence.",
       "As general AI, because it is built on a large language model."
     ],
-    "answer": 1,
-    "explain": "Every AI system deployed today is narrow AI, including the most advanced frontier systems built on generative models. General AI would apply knowledge across almost any intellectual task the way a person can, without retraining, and no system has reached that yet. Handling many tasks (A) or using a large language model (D) does not make a system general AI. Super AI (C) is about a system that improves itself beyond human intelligence without human control, not about speed."
+    "answer": 2,
+    "explain": "Every AI system deployed today is narrow AI, including the most advanced frontier systems built on generative models. General AI would apply knowledge across almost any intellectual task the way a person can, without retraining, and no system has reached that yet. Handling many tasks (A) or using a large language model (D) does not make a system general AI. Super AI (B) is about a system that improves itself beyond human intelligence without human control, not about speed."
   },
   {
     "id": "ch1-003",
@@ -37,11 +37,206 @@
     "stem": "Which statement about generative AI is correct?",
     "options": [
       "Generative AI can only produce text.",
-      "A diffusion model produces content by adding noise to data and then learning to take it away again.",
       "A generative adversarial network uses a single neural network that checks its own output.",
-      "A generative AI system cannot also be used for classification or prediction."
+      "A generative AI system cannot also be used for classification or prediction.",
+      "A diffusion model produces content by adding noise to data and then learning to take it away again."
+    ],
+    "answer": 3,
+    "explain": "Diffusion models learn to reverse a process that gradually adds noise, which lets them build high-quality output from noise. Generative AI also creates images, video, music and other data, not only text (A). A generative adversarial network uses two networks that compete with each other, not one (B). Many generative systems also support classification and prediction (C)."
+  },
+  {
+    "id": "ch1-004",
+    "lo": "AI-1.1.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A hospital wants to use a deep learning model to help decide which patients are seen first. Which difference from conventional software is the biggest concern here?",
+    "options": [
+      "Deep learning models cannot run on hospital computers.",
+      "With billions of parameters, it is hard for people to understand why the model reached a particular decision.",
+      "Deep learning models can only follow if-then-else rules written by developers.",
+      "Deep learning models never change once they are deployed."
     ],
     "answer": 1,
-    "explain": "Diffusion models learn to reverse a process that gradually adds noise, which lets them build high-quality output from noise. Generative AI also creates images, video, music and other data, not only text (A). A generative adversarial network uses two networks that compete with each other, not one (C). Many generative systems also support classification and prediction (D)."
+    "explain": "Large deep learning models behave like black boxes: their internal workings are too large for people to interpret. In areas such as healthcare, knowing why a decision was made is essential, which is why explainability and transparency are a focus of AI regulation. Where the model runs (A) is not the issue raised. Following developer-written if-then-else rules (C) describes conventional software. Some AI systems do keep learning after deployment (D), which is another reason to monitor them."
+  },
+  {
+    "id": "ch1-005",
+    "lo": "AI-1.1.2",
+    "k": "K2",
+    "level": "easy",
+    "stem": "What is the technological singularity?",
+    "options": [
+      "The point at which narrow AI first matched human performance on one task.",
+      "The moment an AI model is connected to the internet.",
+      "The point, if it ever happens, at which AI moves from general AI to super AI.",
+      "The release of the first frontier AI model."
+    ],
+    "answer": 2,
+    "explain": "The singularity is the name for the transition from general AI to super AI, a system that keeps improving itself beyond human intelligence without human control. It has not happened. Narrow AI beating people at a single task (A) is common and is not the singularity. Internet access (B) is not required for super AI, although it could widen its reach. Frontier AI (D) is still narrow AI."
+  },
+  {
+    "id": "ch1-006",
+    "lo": "AI-1.1.3",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A team has thousands of customer records with no labels and wants to find groups of customers who behave in similar ways. Which approach fits?",
+    "options": [
+      "Unsupervised learning, such as clustering",
+      "Supervised learning",
+      "Reinforcement learning",
+      "A rule-based expert system"
+    ],
+    "answer": 0,
+    "explain": "Unsupervised learning finds structure in data that has no labels, and clustering groups similar items together. Supervised learning (B) needs labelled examples. Reinforcement learning (C) learns behaviour from trial and error in an environment. An expert system (D) applies rules supplied by experts rather than discovering groups in data."
+  },
+  {
+    "id": "ch1-007",
+    "lo": "AI-1.1.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which pairing of deep learning architecture and typical use is correct?",
+    "options": [
+      "Recurrent neural network: reasoning when facts are only partly true.",
+      "Transformer: only suitable for images, not for language.",
+      "Convolutional neural network: planning a route between two cities.",
+      "Convolutional neural network: recognising and locating objects in images."
+    ],
+    "answer": 3,
+    "explain": "Convolutional neural networks are well suited to image recognition and object detection. Recurrent networks (A) process sequences such as text and time series; reasoning with partial truth is fuzzy logic. Transformers (B) power language models and are also used for images. Route planning (C) is a job for search algorithms."
+  },
+  {
+    "id": "ch1-008",
+    "lo": "AI-1.1.4",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A company plans to roll out a generative AI writing assistant to all its staff. Which concern does the syllabus specifically link to generative AI?",
+    "options": [
+      "Generative models use very little energy, so they are hard to measure.",
+      "Training and running large generative models takes a lot of computing power, which means high energy use and a large carbon footprint.",
+      "Generative AI cannot be regulated under any current law.",
+      "Generative AI only affects factory jobs, not office work."
+    ],
+    "answer": 1,
+    "explain": "Sustainability is one of the concerns the syllabus raises: large generative models consume a lot of energy to train and run. They use a lot of energy, not little (A). Laws such as the EU AI Act are emerging to govern them (C). The effect on jobs is felt especially in office professions such as writing, design and coding (D)."
+  },
+  {
+    "id": "ch1-009",
+    "lo": "AI-1.1.5",
+    "k": "K2",
+    "level": "easy",
+    "stem": "Why do GPUs usually outperform CPUs for machine learning, even though CPUs often have a higher clock speed?",
+    "options": [
+      "GPUs calculate with much higher precision than CPUs.",
+      "GPUs are the only hardware that can store large data structures.",
+      "GPUs have thousands of simple cores that can run many calculations in parallel, which suits ML work.",
+      "CPUs cannot run ML models at all."
+    ],
+    "answer": 2,
+    "explain": "ML needs many simple calculations at the same time, such as matrix multiplication, and a GPU's thousands of cores do exactly that. High precision (A) is what CPUs offer and ML rarely needs. Other hardware can also handle large data structures (B). CPUs can run ML models (D); they are just less efficient at it."
+  },
+  {
+    "id": "ch1-010",
+    "lo": "AI-1.1.5",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A phone maker wants an image classifier to run directly on the phone, with the model trained in the cloud. Which hardware choice best fits the on-phone part?",
+    "options": [
+      "A general-purpose CPU running at maximum precision.",
+      "A cluster of servers in the company's data centre.",
+      "A neuromorphic processor, because it is the standard choice for phones today.",
+      "AI-specific hardware such as an ASIC or system-on-a-chip, designed for running models at the edge."
+    ],
+    "answer": 3,
+    "explain": "AI-specific chips such as ASICs and systems-on-a-chip are best suited to edge devices, while training happens in the cloud on specialised hardware. Maximum CPU precision (A) is not what ML needs. A server cluster (B) is not on the phone. Neuromorphic processors (C) are an emerging design, not today's standard choice."
+  },
+  {
+    "id": "ch1-011",
+    "lo": "AI-1.1.6",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A start-up needs a working AI feature as fast as possible and has no ML specialists. Which option fits best?",
+    "options": [
+      "Use a third-party pretrained model or AI as a Service.",
+      "Build and train its own large model on an on-premises server cluster.",
+      "Set up a private cloud and hire a research team first.",
+      "Develop a neuromorphic chip for the feature."
+    ],
+    "answer": 0,
+    "explain": "Third-party pretrained models and AI as a Service allow faster deployment and quicker time to market without in-house expertise. Building its own models (B, C) can be tailored better but needs specialist skills and investment. Designing hardware (D) is unrelated to the need."
+  },
+  {
+    "id": "ch1-012",
+    "lo": "AI-1.1.6",
+    "k": "K2",
+    "level": "medium",
+    "stem": "An insurer must keep customer data in-house but needs a lot of computing power to train its models. Which approach matches this?",
+    "options": [
+      "Do everything on a public cloud, because it is the cheapest to start.",
+      "A hybrid approach: prepare the private data on-premises and use cloud resources for the compute-heavy training.",
+      "Train the model on staff laptops so that no servers are needed.",
+      "Host the model on customers' phones so that the data never moves."
+    ],
+    "answer": 1,
+    "explain": "A hybrid approach keeps sensitive work, such as preparing private data, on-premises while using the cloud for compute-intensive tasks. A public cloud alone (A) does not meet the requirement to keep the data in-house. Laptops (C) suit only small models. Hosting on phones (D) is about where the model runs, not about training a large model on private data."
+  },
+  {
+    "id": "ch1-013",
+    "lo": "AI-1.1.7",
+    "k": "K2",
+    "level": "easy",
+    "stem": "Which of these is typically provided by an ML development framework?",
+    "options": [
+      "Writing the legal terms of service for an AI product.",
+      "Certification of the model against the EU AI Act.",
+      "Manufacturing the chips the model runs on.",
+      "Tools to evaluate how a trained model performs on data it has not seen, such as accuracy, precision and recall."
+    ],
+    "answer": 3,
+    "explain": "ML frameworks typically cover data handling, model building, training and optimisation, evaluation and sometimes deployment. Evaluation tools that measure accuracy, precision and recall are part of that. Legal terms (A), regulatory certification (B) and chip manufacturing (C) are not framework functions."
+  },
+  {
+    "id": "ch1-014",
+    "lo": "AI-1.1.7",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A small team with limited ML experience needs to prototype a model quickly. What kind of framework interface suits them best, and what do they give up?",
+    "options": [
+      "A low-level API, giving up speed of development in exchange for control.",
+      "A high-level API, giving up the ability to train the model at all.",
+      "A high-level API, giving up some ability to customise the model.",
+      "A low-level API, giving up the ability to evaluate the model."
+    ],
+    "answer": 2,
+    "explain": "A high-level API makes models quicker to build with less coding expertise, at the cost of fewer customisation options. A low-level API (A, D) gives more control but needs more expertise, which does not suit this team. A high-level API still supports training (B)."
+  },
+  {
+    "id": "ch1-015",
+    "lo": "AI-1.1.8",
+    "k": "K2",
+    "level": "easy",
+    "stem": "How does the EU AI Act decide what requirements an AI-based system must meet?",
+    "options": [
+      "Every AI-based system has exactly the same requirements.",
+      "It sorts systems by risk, from minimal to unacceptable, and the requirements get stricter as the risk rises.",
+      "Only systems built outside the EU are regulated.",
+      "It sets no requirements; it only gives voluntary advice."
+    ],
+    "answer": 1,
+    "explain": "The EU AI Act takes a risk-based approach: high-risk systems, such as those affecting safety or fundamental rights, face strict requirements including rigorous testing, data governance and human oversight. Requirements are not the same for all systems (A). It is not limited to systems built outside the EU (C). It is binding law with large fines, unlike soft-law principles such as the OECD AI Principles (D)."
+  },
+  {
+    "id": "ch1-016",
+    "lo": "AI-1.1.8",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A test manager wants a standard that gives guidance on testing AI-based systems, to help show regulatory compliance. Which one fits?",
+    "options": [
+      "ISO/IEC TR 29119-11",
+      "The OECD AI Principles",
+      "The UN report Governing AI for Humanity",
+      "The EU AI Act"
+    ],
+    "answer": 0,
+    "explain": "ISO/IEC TR 29119-11 gives detailed guidance on testing AI-based systems, which helps demonstrate compliance. The OECD AI Principles (B) and the UN report (C) are high-level soft-law guidance, not testing standards. The EU AI Act (D) is regulation that sets requirements; it is not a testing standard."
   }
 ]
