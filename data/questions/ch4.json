@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ch4-001",
+    "lo": "AI-4.1.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A deployed traffic-sign recogniser uses a neural network whose weights only change when the team retrains and releases it. Why is it easier to test than an adaptive system?",
+    "options": [
+      "Its behaviour is fixed after deployment and largely deterministic, so expected results stay the same.",
+      "It never needs testing again after the first release.",
+      "It cannot produce wrong answers.",
+      "It learns from every new road it sees, so it corrects its own defects."
+    ],
+    "answer": 0,
+    "explain": "A locked system does not change once deployed, so it is mostly deterministic and its expected results do not change. When it is updated it counts as a new system and needs testing again (B). Locked does not mean always correct (C). Learning from new data after deployment (D) describes an adaptive system."
+  },
+  {
+    "id": "ch4-002",
+    "lo": "AI-4.1.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which approach does the syllabus suggest for testing an adaptive AI-based system after deployment?",
+    "options": [
+      "Write test cases in advance for every behaviour it might learn.",
+      "Stop all testing once it has been released.",
+      "Run an automated suite on its core functions after significant changes, and check its performance has not fallen below a threshold.",
+      "Treat it exactly like a locked system, because the two are equally easy to test."
+    ],
+    "answer": 2,
+    "explain": "New behaviours cannot all be predicted, so an automated suite focused on core functionality is run after significant changes, together with checks that performance has not degraded beyond a threshold. Unpredictable behaviours cannot be prepared for in advance (A). Testing continues after release, including as part of monitoring (B). Adaptive systems are harder to test than locked ones (D)."
+  },
+  {
+    "id": "ch4-003",
+    "lo": "AI-4.1.2",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A tester finds that an image classifier labels one photo of a cat as a dog. Why should this single result not be used to judge the model's overall correctness?",
+    "options": [
+      "Photos of cats are not valid test data.",
+      "AI models are probabilistic, so one result says little; a test suite large enough for statistically significant results is needed.",
+      "A single failure always proves the model is unusable.",
+      "Classifiers are always deterministic, so the test must have been run wrongly."
+    ],
+    "answer": 1,
+    "explain": "Because AI systems are probabilistic and often non-deterministic, one test cannot show overall correctness; the suite must be large enough to be statistically significant. The photo is valid test data (A). One failure does not prove the model unusable (C). AI models are not always deterministic (D)."
+  },
+  {
+    "id": "ch4-004",
+    "lo": "AI-4.1.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A medical imaging company must show a regulator that its AI meets a safety threshold. Why does this call for a statistical approach?",
+    "options": [
+      "Regulators only accept tests that use a single carefully chosen example.",
+      "Statistics removes the need for any test data.",
+      "A statistical approach makes the model deterministic.",
+      "It supports claims, with stated confidence, about how the model performs across a broad range of scenarios, not just specific examples."
+    ],
+    "answer": 3,
+    "explain": "In regulated fields such as healthcare, organisations often have to show with high confidence that thresholds are met across many scenarios, which statistical methods support. A single example (A) is exactly what is not enough. Statistical testing needs data (B). It measures behaviour but does not make the model deterministic (C)."
+  },
+  {
+    "id": "ch4-005",
+    "lo": "AI-4.1.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Testers cannot say in advance exactly what a correct answer from a virtual assistant looks like, because users' expectations differ widely. Which test oracle challenge is this?",
+    "options": [
+      "Complexity of tasks",
+      "Self-learning systems",
+      "Subjectivity of behaviour",
+      "Environmental boundaries"
+    ],
+    "answer": 2,
+    "explain": "When correctness is a matter of opinion, as with users' expectations of a virtual assistant, the challenge is subjectivity. Complexity (A) is about tasks too complex for people to check. Self-learning (B) is about correct behaviour changing over time. Environmental boundaries (D) are a solution, not a challenge."
+  },
+  {
+    "id": "ch4-006",
+    "lo": "AI-4.1.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "For an autonomous car, the expected result is defined as \"stops within a maximum of 12 metres from 50 km/h on a dry road\". Which solution to the test oracle problem is being used?",
+    "options": [
+      "Defining output boundaries",
+      "Proxy oracle",
+      "Expert consultation",
+      "Back-to-back testing"
+    ],
+    "answer": 0,
+    "explain": "Setting an agreed limit or tolerance on the output, such as a maximum stopping distance, is defining output boundaries. A proxy oracle (B) uses another system or model to judge outputs. Expert consultation (C) asks domain experts. Back-to-back testing (D) compares two versions of a system."
+  },
+  {
+    "id": "ch4-007",
+    "lo": "AI-4.2.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Why is testing a GenAI chatbot affected by the input explosion problem?",
+    "options": [
+      "Chatbots can only accept one fixed prompt.",
+      "Generated text cannot be reviewed by people.",
+      "Benchmark suites cannot be used for language models.",
+      "Its output depends on many hard-to-control inputs: system and user prompts, API access, parameters such as temperature and maximum tokens, and the context window."
+    ],
+    "answer": 3,
+    "explain": "The input explosion problem is the huge variety of inputs that affect GenAI output, including prompts, parameters such as temperature and maximum tokens, and the context window. Chatbots accept endless prompts (A). Output can be reviewed manually (B). Benchmark suites are used to compare GenAI models (C)."
+  },
+  {
+    "id": "ch4-008",
+    "lo": "AI-4.2.1",
+    "k": "K2",
+    "level": "hard",
+    "stem": "A team uses an image recognition model to automatically check whether images produced by its GenAI system show what the prompt asked for. What should it keep in mind?",
+    "options": [
+      "This approach is not allowed for GenAI testing.",
+      "The checking model may share similar biases or errors, so the approach must be used with care.",
+      "The checking model guarantees a correct verdict for every image.",
+      "Automated checks make non-functional testing unnecessary."
+    ],
+    "answer": 1,
+    "explain": "Using a second AI system to judge results is a valid approach, but it may reproduce similar biases or errors, so it should be used carefully. It is allowed and suggested (A). It does not guarantee correct verdicts (C). Non-functional testing, such as resource use and response times, is still needed (D)."
+  },
+  {
+    "id": "ch4-009",
+    "lo": "AI-4.2.2",
+    "k": "K3",
+    "level": "medium",
+    "stem": "A team plans red teaming for a new customer-service chatbot. Which plan best follows the approach in the syllabus?",
+    "options": [
+      "Run it after the chatbot is live, using real customers' accounts.",
+      "Ask one developer to try a few single prompts on the production system.",
+      "Before release, after internal quality checks, have a diverse team probe it in a safe test environment with multi-turn conversations, analyse the failures and build datasets from them.",
+      "Run a public benchmark and treat the score as the red-teaming result."
+    ],
+    "answer": 2,
+    "explain": "Red teaming is most effective before deployment and after initial internal quality checks: a diverse team, a safe test environment, prompting (often long multi-turn dialogues), analysis of failures, and datasets for mitigation. Testing live with real accounts (A) is not a safe environment. One person with single prompts on production (B) lacks diversity and safety. Benchmarks (D) are static and complement red teaming rather than replace it."
+  },
+  {
+    "id": "ch4-010",
+    "lo": "AI-4.2.2",
+    "k": "K3",
+    "level": "hard",
+    "stem": "A red team testing a RAG-based assistant hides an instruction inside a document that the assistant will later retrieve, to see whether the assistant follows it. What kind of red teaming is this?",
+    "options": [
+      "Security red teaming, probing for indirect prompt injection through RAG content",
+      "Safety red teaming of harmful output in ordinary use",
+      "Blue teaming",
+      "Benchmarking"
+    ],
+    "answer": 0,
+    "explain": "Hiding malicious content in documents used by RAG to test for indirect prompt injection is a security evaluation of vulnerability to external attack. Safety red teaming (B) often looks for harm in ordinary use without adversarial intent. Blue teaming (C) is live defensive monitoring and filtering. Benchmarking (D) is a static, standardised evaluation."
+  },
+  {
+    "id": "ch4-011",
+    "lo": "AI-4.2.2",
+    "k": "K3",
+    "level": "medium",
+    "stem": "After red teaming, a team has a list of conversations that made its chatbot give unsafe financial advice. How should these findings be used?",
+    "options": [
+      "Delete them, because the system has already been tested.",
+      "Turn them into datasets that drive fixes, and use the insights to improve the monitoring and input filters used in blue teaming.",
+      "Publish them as the chatbot's benchmark score.",
+      "Use them only to decide whether to cancel the project."
+    ],
+    "answer": 1,
+    "explain": "The last step of red teaming is creating datasets from the threats found to support mitigation, and its insights improve the monitoring and filters of blue teaming. Discarding them (A) wastes the work. They are not a benchmark score (C). Their main purpose is improving the system, not only a go or no-go decision (D)."
+  },
+  {
+    "id": "ch4-012",
+    "lo": "AI-4.3.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A company calls a third-party AI service through an API from its own application. At which test level is the API of that service tested?",
+    "options": [
+      "Input data testing",
+      "ML model testing",
+      "Component testing of the user interface",
+      "Component integration testing"
+    ],
+    "answer": 3,
+    "explain": "Where AI is provided as a service, API testing of the service is part of component integration testing. Input data testing (A) is about training and production data. ML model testing (B) is about the model itself. Component testing of the UI (C) tests a non-AI component on its own."
+  },
+  {
+    "id": "ch4-013",
+    "lo": "AI-4.3.1",
+    "k": "K2",
+    "level": "hard",
+    "stem": "A neural network was compressed to fit on a phone and then built into the app. Which test level confirms that its ML functional performance has not dropped inside the complete system?",
+    "options": [
+      "System testing",
+      "Input data testing",
+      "Component testing",
+      "Acceptance testing of an AI service"
+    ],
+    "answer": 0,
+    "explain": "System testing includes confirming that the performance measured in model testing is not harmed once the model is embedded in the complete system, which matters especially after a deliberate change such as compression. Input data testing (B) is about the data. Component testing (C) covers non-AI parts in isolation. Acceptance testing of a service (D) applies when AI is bought as a service."
+  },
+  {
+    "id": "ch4-014",
+    "lo": "AI-4.3.2",
+    "k": "K2",
+    "level": "easy",
+    "stem": "Grouping ML risks by the ML workflow, which risk belongs to the input data area?",
+    "options": [
+      "Security weaknesses in the ML framework",
+      "Choosing an unsuitable algorithm",
+      "Training data that is not representative of real use",
+      "A model that is overfitted"
+    ],
+    "answer": 2,
+    "explain": "Unrepresentative or biased training data and pipeline defects are input data risks. Framework security weaknesses (A) and unsuitable algorithm choice (B) are development risks. An overfitted model (D) is a model risk."
+  },
+  {
+    "id": "ch4-015",
+    "lo": "AI-4.3.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which statement about risk-based testing of ML systems is correct?",
+    "options": [
+      "Risk-based testing is only for systems without AI.",
+      "Most AI regulation requires a risk-based approach, and ML risks can be grouped in more than one way, for example by workflow area or by ISO/IEC 25059 quality characteristics.",
+      "There is one standard, mandatory list of ML risks that every project must use.",
+      "All ML risks are project risks."
+    ],
+    "answer": 1,
+    "explain": "Risk-based testing applies to all systems, most regulatory frameworks require it for AI, and there is no standard categorisation: the workflow areas and the ISO/IEC 25059 characteristics are two options. It is not limited to non-AI systems (A). There is no single standard list (C). ML risks include product risks as well as project risks (D)."
+  }
+]
