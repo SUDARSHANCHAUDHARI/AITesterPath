@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ch3-001",
+    "lo": "AI-3.1.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A retailer wants to predict next month's sales in dollars for each store, using several years of labelled sales history. Which form of machine learning fits?",
+    "options": [
+      "Unsupervised learning: clustering",
+      "Supervised learning: ML regression",
+      "Supervised learning: classification",
+      "Unsupervised learning: association"
+    ],
+    "answer": 1,
+    "explain": "Predicting a continuous number from labelled history is ML regression, a kind of supervised learning. Clustering (A) groups unlabelled data. Classification (C) assigns inputs to fixed classes, not a number on a scale. Association (D) finds relationships between attributes in unlabelled data."
+  },
+  {
+    "id": "ch3-002",
+    "lo": "AI-3.1.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which statement about reinforcement learning is correct?",
+    "options": [
+      "It needs a large labelled dataset before training can start.",
+      "It groups similar data points without any feedback.",
+      "An agent learns from rewards and penalties for its actions, and designing the reward function is one of its challenges.",
+      "It is the same as regression testing in other ISTQB syllabi."
+    ],
+    "answer": 2,
+    "explain": "In reinforcement learning an agent learns from experience in an environment, through rewards and penalties; setting up the environment and designing the reward function are among its challenges. It learns from interaction, not a labelled dataset (A). Grouping without feedback (B) is clustering. The confusion with regression testing (D) applies to the term ML regression, and neither is reinforcement learning."
+  },
+  {
+    "id": "ch3-003",
+    "lo": "AI-3.1.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "In the ML workflow, what is the difference between evaluating the model and testing the model?",
+    "options": [
+      "They are the same activity done by different people.",
+      "Testing happens before training; evaluation happens after deployment.",
+      "Evaluation uses the test dataset; testing uses the training dataset.",
+      "Evaluation uses the validation dataset and its results drive tuning; testing uses an independent test dataset on the tuned model to check the agreed criteria are met."
+    ],
+    "answer": 3,
+    "explain": "Evaluation is part of model generation: the validation dataset is used to assess the model and guide tuning. Testing comes afterwards, on an independent test dataset, to check the tuned model meets the acceptance criteria. They are different activities (A). Testing does not come before training, and evaluation is not after deployment (B). The datasets are the other way round, and the training data is never used for testing (C)."
+  },
+  {
+    "id": "ch3-004",
+    "lo": "AI-3.1.2",
+    "k": "K2",
+    "level": "hard",
+    "stem": "A data scientist sets the number of hidden layers in a neural network and the number of training iterations. How does the syllabus classify these two settings?",
+    "options": [
+      "The number of layers is a model hyperparameter; the number of iterations is an algorithm hyperparameter.",
+      "Both are algorithm hyperparameters.",
+      "Both are weights learned during training.",
+      "The number of layers is an algorithm hyperparameter; the number of iterations is a model hyperparameter."
+    ],
+    "answer": 0,
+    "explain": "Model hyperparameters define the model's structure, such as the number of layers or the depth of a decision tree. Algorithm hyperparameters control training, such as the number of iterations. They are not both algorithm hyperparameters (B). Weights are learned by training, not set beforehand (C). The last option (D) has the two the wrong way round."
+  },
+  {
+    "id": "ch3-005",
+    "lo": "AI-3.1.4",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A team wants its language model to answer questions using the company's latest policy documents, without changing the model itself. Which approach fits?",
+    "options": [
+      "Fine-tuning the whole network on the documents",
+      "Training a new model from scratch",
+      "Retrieval-augmented generation (RAG)",
+      "Removing the output layer"
+    ],
+    "answer": 2,
+    "explain": "RAG finds the most relevant documents for each prompt and adds them to the prompt, so the model answers with better information and is not changed. Fine-tuning (A) changes the model's weights. Training from scratch (B) is costly and changes everything. Removing a layer (D) is not a way to add knowledge."
+  },
+  {
+    "id": "ch3-006",
+    "lo": "AI-3.1.4",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A pretrained image classifier for cat breeds is fine-tuned to recognise dog breeds. What should testers keep in mind?",
+    "options": [
+      "Fine-tuning removes any bias the pretrained model had.",
+      "Biases and weaknesses of the pretrained model usually carry over, so the fine-tuned model still needs testing for reliability and fairness.",
+      "Fine-tuning needs more training data than training from scratch.",
+      "Fine-tuning only works when the new task is completely different from the original."
+    ],
+    "answer": 1,
+    "explain": "Biases and vulnerabilities in a pretrained model typically carry over to the new model, so it must be tested in its new task. Fine-tuning does not remove them (A). It needs much less data than training from scratch (C). It works best when the tasks are similar, as with cat and dog breeds (D)."
+  },
+  {
+    "id": "ch3-007",
+    "lo": "AI-3.2.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "During data preparation, missing ages in a customer dataset are filled in with the median age. Which activity is this?",
+    "options": [
+      "Data acquisition",
+      "Feature engineering",
+      "Exploratory data analysis",
+      "Data preprocessing (cleaning)"
+    ],
+    "answer": 3,
+    "explain": "Filling in missing values with the mean, median or mode is part of cleaning, which is data preprocessing. Data acquisition (A) is about identifying, gathering and labelling data. Feature engineering (B) selects and extracts features. Exploratory data analysis (C) looks for patterns and anomalies but does not change the data."
+  },
+  {
+    "id": "ch3-008",
+    "lo": "AI-3.2.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which statement about data preparation is correct according to the syllabus?",
+    "options": [
+      "It usually takes much more effort than other stages, such as choosing and building the model.",
+      "It is a single fixed sequence that must never be reordered.",
+      "It is only needed for unsupervised learning.",
+      "Once the model is trained, production data no longer needs to match the training data."
+    ],
+    "answer": 0,
+    "explain": "Data preparation is one of the most important and resource-hungry parts of the workflow, typically taking a much larger share of effort than model selection and building. It is iterative and steps can be reordered or skipped (B). It applies to all ML, and labelling is specifically for supervised learning (C). Operational data should keep matching the training data's characteristics, or performance and safety assumptions may not hold (D)."
+  },
+  {
+    "id": "ch3-009",
+    "lo": "AI-3.2.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A team has only 600 labelled examples. Which approach does the syllabus describe for this situation?",
+    "options": [
+      "Use all 600 examples for training and skip testing.",
+      "Test the model on the same examples it was trained on.",
+      "Keep a small holdout test set if possible, and use k-fold cross-validation on the rest to tune and estimate performance.",
+      "Split the data into three equal parts and never reuse any of it."
+    ],
+    "answer": 2,
+    "explain": "With limited data a three-way split can leave too little for training. The common strategy is a small final holdout set plus k-fold cross-validation on the remaining pool, then one final test on the holdout set. Skipping testing (A) or testing on training data (B) gives no unbiased estimate. A fixed three-way split (D) is the problem this approach solves."
+  },
+  {
+    "id": "ch3-010",
+    "lo": "AI-3.2.3",
+    "k": "K2",
+    "level": "hard",
+    "stem": "In 5-fold cross-validation, how is the data used?",
+    "options": [
+      "The model is trained once on one fold and validated on the other four.",
+      "The model is trained on four folds and validated on the fifth, five times over, so every fold is used for validation once; the results are averaged.",
+      "Each fold is used as the final test set in turn.",
+      "Five different models are deployed and the best is kept in production."
+    ],
+    "answer": 1,
+    "explain": "In each of the k rounds, one fold is held back for validation and the other k − 1 are used for training, repeated so each fold is the validation set once, and the metrics are averaged. Training on one fold (A) is the wrong way round. The folds are for validation, not the final test, which uses a separate holdout set (C). Cross-validation happens before deployment (D)."
+  },
+  {
+    "id": "ch3-011",
+    "lo": "AI-3.3.1",
+    "k": "K3",
+    "level": "medium",
+    "stem": "A spam filter checks 1,000 emails. 100 are spam; it flags 80 of those. Of the 900 normal emails, it wrongly flags 20. What is its precision?",
+    "options": [
+      "80%",
+      "90%",
+      "96%",
+      "98%"
+    ],
+    "answer": 0,
+    "explain": "TP = 80 and FP = 20, so precision = TP / (TP + FP) = 80 / 100 = 80%. 90% (B) does not match any of the formulas here. 96% (C) is the accuracy: (80 + 880) / 1,000. 98% (D) comes from wrongly using the normal emails, 880 / 900, which is not precision."
+  },
+  {
+    "id": "ch3-012",
+    "lo": "AI-3.3.1",
+    "k": "K3",
+    "level": "medium",
+    "stem": "A fraud model gives TP = 30, FN = 20, FP = 10, TN = 940. What is its recall?",
+    "options": [
+      "75%",
+      "60%",
+      "97%",
+      "67%"
+    ],
+    "answer": 1,
+    "explain": "Recall = TP / (TP + FN) = 30 / 50 = 60%. 75% (A) is the precision: 30 / (30 + 10). 97% (C) is the accuracy: (30 + 940) / 1,000. 67% (D) is roughly the F1-score of 75% precision and 60% recall."
+  },
+  {
+    "id": "ch3-013",
+    "lo": "AI-3.3.1",
+    "k": "K3",
+    "level": "hard",
+    "stem": "A model has a precision of 60% and a recall of 90%. What is its F1-score?",
+    "options": [
+      "75",
+      "54",
+      "72",
+      "150"
+    ],
+    "answer": 2,
+    "explain": "F1 = 2 × precision × recall / (precision + recall) = 2 × 60 × 90 / 150 = 10,800 / 150 = 72. 75 (A) is the simple average, but F1 is the harmonic mean, which is pulled towards the lower value. 54 (B) is precision times recall as fractions (0.6 × 0.9). 150 (D) is just the sum."
+  },
+  {
+    "id": "ch3-014",
+    "lo": "AI-3.4.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "How does a neuron in a hidden layer of a deep neural network calculate its activation value?",
+    "options": [
+      "It copies the value of the strongest neuron in the previous layer.",
+      "It counts how many neurons in the previous layer are active.",
+      "It looks up the value in a table written by the developer.",
+      "It adds up the previous layer's activation values, each multiplied by its connection weight, adds its own bias, and passes the total through an activation function."
+    ],
+    "answer": 3,
+    "explain": "Each neuron computes a weighted sum of the activation values feeding it, adds its bias, and applies a non-linear activation function. It does not copy one neuron's value (A) or count active neurons (B). The values come from learned weights and biases, not a developer-written table (C)."
+  },
+  {
+    "id": "ch3-015",
+    "lo": "AI-3.4.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "In neural network training, what is an epoch?",
+    "options": [
+      "One complete pass of the training dataset through the network",
+      "The difference between the network's output and the correct answer",
+      "A layer between the input and output layers",
+      "The value added to each neuron's weighted sum"
+    ],
+    "answer": 0,
+    "explain": "An epoch is one full pass through the training data; weights and biases are adjusted gradually over many epochs. The difference from the correct answer (B) is the error or loss. A layer between input and output (C) is a hidden layer. The value added to the weighted sum (D) is the bias."
+  },
+  {
+    "id": "ch3-016",
+    "lo": "AI-3.4.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A tester measures the share of neurons whose output, during testing, goes above the highest value or below the lowest value seen during training. Which coverage measure is this?",
+    "options": [
+      "Neuron coverage",
+      "Neuron boundary coverage",
+      "k-multisection neuron coverage",
+      "Statement coverage"
+    ],
+    "answer": 1,
+    "explain": "Neuron boundary coverage counts neurons whose test output goes beyond the maximum or minimum seen in training. Neuron coverage (A) counts neurons whose output exceeds a set threshold. k-multisection coverage (C) splits each neuron's output range into k sections and counts the sections reached. Statement coverage (D) is for coded paths, which neural networks do not have."
+  },
+  {
+    "id": "ch3-017",
+    "lo": "AI-3.4.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A team reaches high neuron coverage on its image classifier. What can it conclude?",
+    "options": [
+      "The model will generalise well to real-world images.",
+      "The model has no defects left.",
+      "The tests exercised much of the network, but the model may still be right for the wrong reasons, so other techniques such as adversarial and metamorphic testing are still needed.",
+      "No further test inputs will ever be needed."
+    ],
+    "answer": 2,
+    "explain": "Structural coverage shows which parts of the network the tests reached, but it does not prove good generalisation; a network can learn spurious correlations. Other techniques are still needed. High coverage does not guarantee generalisation (A), the absence of defects (B), or that no more tests are needed (D)."
+  }
+]
