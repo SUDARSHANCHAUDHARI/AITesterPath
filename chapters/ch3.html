@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chapter 3: Machine learning, CT-AI v2.0 study notes | AITesterPath</title>
+  <meta name="description" content="CT-AI v2.0 Chapter 3 in plain language: forms of machine learning, the ML workflow, fine-tuning and RAG, data preparation, training, validation and test data, accuracy, precision, recall and F1 with worked examples, neural networks and neuron coverage.">
+  <meta name="theme-color" content="#1b4a6b">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../">AITesterPath</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Chapters</a></li>
+        <li><a href="../start-here.html">Start here</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>Chapter 3: Machine Learning</h1>
+    <p class="lede">How machine learning works, from the kinds of learning and the workflow to data preparation, the metrics you must be able to calculate, and what is inside a neural network. The longest chapter: about 375 minutes in the syllabus, including hands-on exercises.</p>
+    <p><a class="button" href="../practice.html?ch=3">Practise Chapter 3</a></p>
+
+    <nav aria-label="Topics in this chapter">
+      <ol>
+        <li><a href="#s3-1-1">Forms of machine learning</a></li>
+        <li><a href="#s3-1-2">The ML workflow</a></li>
+        <li><a href="#s3-1-4">Pretrained models, fine-tuning and RAG</a></li>
+        <li><a href="#s3-2-1">Data preparation</a></li>
+        <li><a href="#s3-2-3">Training, validation and test datasets</a></li>
+        <li><a href="#s3-3-1">Calculating ML functional performance metrics</a></li>
+        <li><a href="#s3-4-1">How a deep neural network works</a></li>
+        <li><a href="#s3-4-3">Coverage measures for neural networks</a></li>
+        <li><a href="#hands-on">Hands-on exercises</a></li>
+      </ol>
+    </nav>
+
+    <section id="s3-1-1" data-section="3.1.1">
+      <h2>Forms of machine learning</h2>
+      <p class="question-ref">Syllabus v2.0 §3.1.1 · AI-3.1.1 (K2)</p>
+      <p>There are three families. Which one fits depends on the data you have and the task.</p>
+      <ul>
+        <li><strong>Supervised learning</strong> trains on <em>labelled</em> data: every input comes with the right answer, such as a photo tagged "dog". The model learns to map inputs to outputs. Two kinds:
+          <ul>
+            <li><strong>Classification</strong>: put each input into one of a set of fixed classes, for example spam or not spam.</li>
+            <li><strong>ML regression</strong>: predict a number on a continuous scale, for example a house price or someone's age.</li>
+          </ul>
+        </li>
+        <li><strong>Unsupervised learning</strong> trains on <em>unlabelled</em> data and finds the structure itself. Two kinds:
+          <ul>
+            <li><strong>Clustering</strong>: group similar items, for example customer segments for marketing.</li>
+            <li><strong>Association</strong>: find relationships between attributes, for example "people who buy X often buy Y", used for recommendations.</li>
+          </ul>
+        </li>
+        <li><strong>Reinforcement learning</strong>: an agent learns by acting in an environment and getting rewards or penalties, so it learns from experience rather than from a dataset. The hard parts are building the environment, designing the reward function and choosing the strategy. Used in robotics, self-driving vehicles and adaptive systems such as chatbots.</li>
+      </ul>
+      <div class="notice">
+        <p><strong>Exam tip:</strong> "ML regression" means predicting a number. It has nothing to do with regression testing in other ISTQB syllabi.</p>
+      </div>
+    </section>
+
+    <section id="s3-1-2" data-section="3.1.2">
+      <h2>The ML workflow</h2>
+      <p class="question-ref">Syllabus v2.0 §3.1.2 · AI-3.1.2 (K2)</p>
+      <p>The syllabus describes these activities. They are shown in order, but in practice you loop back and repeat them.</p>
+      <ol>
+        <li><strong>Understand the objectives.</strong> Stakeholders agree what the model is for, and acceptance criteria are set, including the ML functional performance metrics.</li>
+        <li><strong>Select a framework</strong> that suits the objectives, acceptance criteria and business priorities.</li>
+        <li><strong>Select and build the algorithm.</strong> Usually taken from a library rather than hand-coded, chosen by objectives, acceptance criteria and the available data.</li>
+        <li><strong>Prepare and test the data</strong>: acquisition, preprocessing and feature engineering, with exploratory data analysis alongside. The data must be representative of what the model will see in operation, and the data and any automated preparation steps are tested.</li>
+        <li><strong>Train the model.</strong> Two kinds of settings go in: <strong>model hyperparameters</strong> define the model's structure (number of layers, depth of a decision tree); <strong>algorithm hyperparameters</strong> control the training (for example, number of iterations).</li>
+        <li><strong>Evaluate the model</strong> against the agreed metrics using the <em>validation</em> dataset. Teams usually try several algorithms and datasets and keep the best combination.</li>
+        <li><strong>Tune the model</strong>: adjust the hyperparameters from the evaluation results and retrain. Training, evaluation and tuning together are called <strong>model generation</strong>.</li>
+        <li><strong>Test the model</strong> on an independent <em>test</em> dataset to check it meets the agreed criteria, and compare with the evaluation results. If it does much worse on test data, go back to model generation or even to data preparation. Non-functional tests, such as prediction time, can be done here too. Data scientists usually do this testing, but a tester with the domain knowledge and access can.</li>
+        <li><strong>Deploy the model</strong>: re-engineer it with its data pipeline for the target platform (embedded device, cloud behind a web API) and test again that it still meets its acceptance criteria.</li>
+        <li><strong>Use the model</strong> inside the larger system, either in scheduled batches or in real time on request.</li>
+        <li><strong>Monitor and tune</strong>: check the live model against its acceptance criteria regularly, because it can drift. A retrained model can be compared with the current one using A/B testing.</li>
+      </ol>
+      <p>The workflow leaves out integrating the model with the non-ML parts of the system, such as a pipeline that cleans images before they reach the model. When the model is part of a larger system, integration, system and acceptance testing still apply.</p>
+      <div class="notice">
+        <p><strong>Exam tip:</strong> evaluation uses the validation dataset and feeds tuning; testing uses the separate test dataset, once the model is tuned.</p>
+      </div>
+    </section>
+
+    <section id="s3-1-4" data-section="3.1.4">
+      <h2>Pretrained models, fine-tuning and RAG</h2>
+      <p class="question-ref">Syllabus v2.0 §3.1.4 · AI-3.1.4 (K2)</p>
+      <p>Training a model from nothing is expensive and slow, so teams often start from a pretrained one.</p>
+      <ul>
+        <li><strong>Fine-tuning</strong> trains a pretrained neural network further on data for the new task. It needs far less data and effort than starting from scratch. You can retrain the whole network, only some layers (usually those near the output), or extra layers added on top, then evaluate and fine-tune again until it meets the acceptance criteria. It works best when the new task is close to the original: a cat-breed classifier adapts well to dog breeds, but badly to recognising spoken accents.</li>
+        <li><strong>Retrieval-augmented generation (RAG)</strong> leaves the model unchanged. Task-specific documents are stored in a searchable form; for each prompt the most relevant ones are found and added to the prompt, so the language model answers with better information and more precisely.</li>
+      </ul>
+      <p>You can use fine-tuning, RAG or both. Either way, any bias or weakness in the pretrained model usually carries over, so the result still needs testing for reliability and fairness in its new task.</p>
+    </section>
+
+    <section id="s3-2-1" data-section="3.2.1">
+      <h2>Data preparation</h2>
+      <p class="question-ref">Syllabus v2.0 §3.2.1 · AI-3.2.1 (K2)</p>
+      <p>Data preparation usually takes more effort than any other part of the workflow, and if live data differs a lot from the training data, the model's performance and safety assumptions may no longer hold. It is tied closely to the <strong>data pipeline</strong>, which turns raw data into something the model can use, both for training and for predictions.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Activity</th><th scope="col">What it includes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data acquisition</td><td>Deciding which types of data are needed (numbers, categories, images, text and so on), gathering it from databases, APIs or sensors, and labelling it accurately and consistently for supervised learning.</td></tr>
+            <tr><td>Data preprocessing</td><td>Cleaning (removing errors, duplicates and outliers; filling gaps with the mean, median or mode; anonymising or removing personal data), transforming formats, scaling and normalising, augmenting (more samples, adversarial examples, synthetic data), and sampling smaller subsets to save time and cost.</td></tr>
+            <tr><td>Feature engineering</td><td>Choosing the features that help the model, and extracting a smaller set of useful, non-redundant features to cut training time and cost.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Alongside these, <strong>exploratory data analysis (EDA)</strong> looks for trends, patterns and anomalies, often with charts. Preparation is usually iterative and often manual, and steps can be reordered or skipped. Live data should have the same characteristics as the training data, such as distributions and value ranges, even if the production pipeline is built differently for speed.</p>
+    </section>
+
+    <section id="s3-2-3" data-section="3.2.3">
+      <h2>Training, validation and test datasets</h2>
+      <p class="question-ref">Syllabus v2.0 §3.2.3 · AI-3.2.3 (K2)</p>
+      <p>You need three equivalent sets of data, for example drawn at random from one representative dataset:</p>
+      <ul>
+        <li><strong>Training dataset</strong>: to train the model.</li>
+        <li><strong>Validation dataset</strong>: to evaluate and then tune it.</li>
+        <li><strong>Test dataset</strong> (also called the <strong>holdout</strong> dataset): to test the tuned model.</li>
+      </ul>
+      <p>With plenty of data, how much goes into each set depends on how complex the model is, the algorithm, the resources available (memory, storage, computing power, bandwidth, time) and how much confidence you need.</p>
+      <p>With little data, a three-way split can leave too little for training, which risks <strong>underfitting</strong>. The usual answer: keep back a small final test set if you can, and use <strong>k-fold cross-validation</strong> on the rest.</p>
+      <ul>
+        <li>Split the remaining data into <em>k</em> folds (often 5 or 10), usually at random and often stratified so each fold is representative.</li>
+        <li>Train on k − 1 folds and validate on the one left out. Repeat k times so each fold is the validation set once.</li>
+        <li>Average the metrics from the k rounds for a more reliable estimate, and use them to pick the hyperparameters.</li>
+        <li>Train the final model on all the data except the holdout set, then test it once on the holdout set for an unbiased result.</li>
+      </ul>
+      <p>If there is so little data that no holdout set is possible, the cross-validation average is too optimistic to count as an unbiased estimate. Other options for small datasets are <strong>leave-one-out cross-validation</strong> (k equals the number of samples) and <strong>bootstrap</strong> methods.</p>
+    </section>
+
+    <section id="s3-3-1" data-section="3.3.1">
+      <h2>Calculating ML functional performance metrics</h2>
+      <p class="question-ref">Syllabus v2.0 §3.3.1 · AI-3.3.1 (K3)</p>
+      <p>This is a K3 objective: expect to calculate these in the exam. A classifier's predictions fall into four groups, shown in a <strong>confusion matrix</strong>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Actually positive</th><th scope="col">Actually negative</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Predicted positive</th><td>True positive (TP)</td><td>False positive (FP)</td></tr>
+            <tr><th scope="row">Predicted negative</th><td>False negative (FN)</td><td>True negative (TN)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The layout can be flipped (predicted and actual swapped), so always read the labels.</p>
+      <ul>
+        <li><strong>Accuracy</strong> = (TP + TN) / (TP + TN + FP + FN). The share of all predictions that were right.</li>
+        <li><strong>Precision</strong> = TP / (TP + FP). Of everything predicted positive, how much really was. How far you can trust a positive.</li>
+        <li><strong>Recall</strong> (also called sensitivity) = TP / (TP + FN). Of everything really positive, how much was found. How sure you can be that positives are not missed.</li>
+        <li><strong>F1-score</strong> = 2 × precision × recall / (precision + recall). The harmonic mean of the two, from 0 to 100. High only when both are high; low means many misses, many false alarms, or both.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>A model screens 200 X-rays for a fracture. Of the 50 that really show one, it flags 40. Of the 150 without one, it wrongly flags 10.</p>
+      <ul>
+        <li>TP = 40, FN = 50 − 40 = 10, FP = 10, TN = 150 − 10 = 140.</li>
+        <li>Accuracy = (40 + 140) / 200 = 180 / 200 = <strong>90%</strong>.</li>
+        <li>Precision = 40 / (40 + 10) = <strong>80%</strong>.</li>
+        <li>Recall = 40 / (40 + 10) = <strong>80%</strong>.</li>
+        <li>F1 = 2 × 80 × 80 / (80 + 80) = <strong>80</strong>.</li>
+      </ul>
+      <div class="notice">
+        <p><strong>For testers (background, not in the syllabus):</strong> pick the metric that matches the cost of a mistake. Missing a fracture is worse than a false alarm, so recall matters most here. For a spam filter, sending a real email to spam is the costly mistake, so precision matters more. Accuracy can mislead when one class is rare: a model that says "no fracture" every time would still be 75% accurate on this data.</p>
+      </div>
+    </section>
+
+    <section id="s3-4-1" data-section="3.4.1">
+      <h2>How a deep neural network works</h2>
+      <p class="question-ref">Syllabus v2.0 §3.4.1 · AI-3.4.1 (K2)</p>
+      <p>Neural networks were first inspired by the brain's connected neurons. The earliest, the single-layer <strong>perceptron</strong>, is a binary classifier for problems that a straight line can separate, such as spam versus not spam. Most networks today are <strong>deep</strong>: they have several layers. A fully connected deep network can be seen as a multi-layer perceptron.</p>
+      <ul>
+        <li>The <strong>input layer</strong> takes the inputs, for example pixel values.</li>
+        <li><strong>Hidden layers</strong> of neurons (nodes) transform the data step by step into more abstract representations. In a fully connected network every neuron feeds every neuron in the next layer, and layers can have different sizes.</li>
+        <li>The <strong>output layer</strong> gives the result, for example how likely the image is a cat.</li>
+      </ul>
+      <p>Each neuron after the input layer calculates an <strong>activation value</strong>: it takes the activation values of the neurons feeding it, multiplies each by that connection's own <strong>weight</strong>, adds them up, adds its own <strong>bias</strong>, and passes the total through a non-linear <strong>activation function</strong>. Different activation functions give different values. (This bias is a number inside the network, not the unfairness kind of bias covered in chapter 5.)</p>
+      <p>Training works like this:</p>
+      <ol>
+        <li>Weights and biases start as small random values (biases sometimes zero).</li>
+        <li>Training data passes through the network to produce an output.</li>
+        <li>The output is compared with the correct answer; the difference is the <strong>error</strong> or <strong>loss</strong>.</li>
+        <li>The error is fed back through the network to adjust the weights and biases so the loss gets smaller.</li>
+        <li>Each full pass through the training data is an <strong>epoch</strong>. Training continues until the output is good enough.</li>
+      </ol>
+    </section>
+
+    <section id="s3-4-3" data-section="3.4.3">
+      <h2>Coverage measures for neural networks</h2>
+      <p class="question-ref">Syllabus v2.0 §3.4.3 · AI-3.4.3 (K2)</p>
+      <p>A neural network has no coded paths to cover; its behaviour comes from learned weights, biases and activations. So there are special coverage measures for how much of the network your tests have exercised:</p>
+      <ul>
+        <li><strong>Neuron coverage</strong>: the share of neurons whose output goes above a set threshold during testing.</li>
+        <li><strong>k-multisection neuron coverage (KMNC)</strong>: split each neuron's possible output range into k sections; the measure is the share of all those sections reached during testing.</li>
+        <li><strong>Neuron boundary coverage (NBC)</strong>: the share of neurons whose output during testing goes above the highest, or below the lowest, value seen in training.</li>
+      </ul>
+      <p>Their main use is to show which parts of the network tests have not reached, where defects or unlearned behaviour could hide, so you can design more test inputs for them. Few commercial tools support them yet.</p>
+      <p>High coverage does not prove the network generalises or copes with real-world variation. A network can learn misleading correlations and be right for the wrong reasons, so use other techniques too, such as adversarial and metamorphic testing.</p>
+    </section>
+
+    <section id="hands-on">
+      <h2>Hands-on exercises</h2>
+      <p>The syllabus includes practical exercises for this chapter. They are done in a training course with the tools it provides, and are not tested by multiple-choice questions. What each one asks you to do:</p>
+      <ul>
+        <li data-section="3.1.3"><strong>§3.1.3</strong>: select, train and test a supervised classification model, and compare its accuracy on the validation and test datasets to see how evaluating differs from testing.</li>
+        <li data-section="3.2.2"><strong>§3.2.2</strong>: prepare a given dataset for that classification model, using the steps in §3.2.1.</li>
+        <li data-section="3.3.2"><strong>§3.3.2</strong>: calculate accuracy, precision, recall and F1 for the trained model, using the framework's functions where possible.</li>
+        <li data-section="3.3.3"><strong>§3.3.3</strong>: try different models and datasets and compare training times and metrics.</li>
+        <li data-section="3.4.2"><strong>§3.4.2</strong>: watch a perceptron learn a simple function such as AND, adjusting its weights and bias over several epochs until the error reaches zero.</li>
+      </ul>
+    </section>
+
+    <h2>Key points</h2>
+    <ul>
+      <li>Supervised: classification and ML regression. Unsupervised: clustering and association. Reinforcement: rewards and penalties.</li>
+      <li>Training, evaluation and tuning form model generation; testing uses an independent test dataset afterwards.</li>
+      <li>Model hyperparameters shape the model; algorithm hyperparameters shape the training.</li>
+      <li>Fine-tuning changes the pretrained model; RAG does not. Both inherit its biases.</li>
+      <li>With little data, use k-fold cross-validation and keep a small holdout set if possible.</li>
+      <li>Know the formulas for accuracy, precision, recall and F1, and when each matters.</li>
+      <li>A neuron's activation: weighted sum of its inputs, plus its bias, through an activation function.</li>
+      <li>Neuron coverage, KMNC and NBC show untested parts of a network but do not prove it generalises.</li>
+    </ul>
+
+    <p><a class="button" href="../practice.html?ch=3">Practise Chapter 3</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial study notes based on the ISTQB® CT-AI Syllabus v2.0. Not affiliated with ISTQB. The ISTQB® name is a registered trademark of the International Software Testing Qualifications Board.</p>
+    <p><a href="../start-here.html">Start here</a> · <a href="../privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>
