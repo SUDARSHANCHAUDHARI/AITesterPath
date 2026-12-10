@@ -1,0 +1,27 @@
+# Planning files (local only)
+.flow/
+
+# Syllabus copies: never commit ISTQB documents or their extracted text
+syllabus/
+*.pdf
+*.syllabus.txt
+
+# Local credentials / config
+.env
+.env.*
+!.env.example
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# Local agent and tooling folders
+.claude/
+graphify-out/
+
+# Editors
+.idea/
+.vscode/
+
+# OS
+.DS_Store
