@@ -573,6 +573,32 @@ th.num {
   white-space: nowrap;
 }
 
+/* ---------- flashcards ---------- */
+
+.flashcard {
+  margin: var(--space-lg) 0;
+  padding: var(--space-lg);
+  background: var(--color-paper-2);
+  border: var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.flashcard-term {
+  margin-top: var(--space-xs);
+  overflow-wrap: anywhere;
+}
+
+.flashcard-definition {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.flashcard-term:focus-visible,
+.flashcard-definition:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button,
   .option {
