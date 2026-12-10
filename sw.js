@@ -19,6 +19,7 @@ const PRECACHE = [
   "chapters/ch1.html",
   "chapters/ch2.html",
   "chapters/ch3.html",
+  "chapters/ch4.html",
   "css/style.css",
   "manifest.webmanifest",
   "icons/icon-192.png",
@@ -30,6 +31,7 @@ const PRECACHE = [
   "data/questions/ch1.json",
   "data/questions/ch2.json",
   "data/questions/ch3.json",
+  "data/questions/ch4.json",
 ];
 
 const OFFLINE_MESSAGE = "You are offline, and this page has not been saved on this device yet.";
