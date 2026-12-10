@@ -37,8 +37,7 @@ Then open <http://127.0.0.1:8000/>.
 ## Check it
 
 ```bash
-node scripts/check-content.mjs            # content validator, as CI runs it
-node scripts/check-content.mjs --strict   # also fail when an objective has fewer than 2 questions
+node scripts/check-content.mjs --strict   # content validator, as CI runs it; fails when an objective has fewer than 2 questions
 node --test                               # validator tests
 ```
 

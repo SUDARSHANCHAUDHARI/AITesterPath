@@ -25,7 +25,7 @@ v2.0. A static site: HTML, CSS and vanilla JavaScript, no build step and no depe
 ## Commands
 
 ```bash
-node scripts/check-content.mjs                  # content validator, as CI runs it
+node scripts/check-content.mjs --strict         # content validator, as CI runs it
 node --test                                     # validator tests
 python3 -m http.server 8000 --bind 127.0.0.1   # local preview
 ```
