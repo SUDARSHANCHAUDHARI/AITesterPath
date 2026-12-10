@@ -527,6 +527,52 @@ th.num {
   margin-top: var(--space-3xl);
 }
 
+/* ---------- glossary ---------- */
+
+.search label {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.search input {
+  width: 100%;
+  max-width: 28rem;
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  font: inherit;
+  font-family: var(--font-ui);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--radius-sm);
+}
+
+.search input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.glossary dt {
+  margin-top: var(--space-lg);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.glossary dd {
+  margin: var(--space-2xs) 0 0;
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule);
+}
+
+.term-ref {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button,
   .option {
