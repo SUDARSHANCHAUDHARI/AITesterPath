@@ -21,7 +21,7 @@ because the pages load their JSON with `fetch`.
 Both must pass before a pull request:
 
 ```bash
-node scripts/check-content.mjs
+node scripts/check-content.mjs --strict
 node --test
 ```
 

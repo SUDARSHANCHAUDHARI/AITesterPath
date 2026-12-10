@@ -36,7 +36,7 @@ jobs:
           node-version: 24
 
       - name: Content validator
-        run: node scripts/check-content.mjs
+        run: node scripts/check-content.mjs --strict
 
       - name: Tests
         run: node --test
