@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Free CT-AI v2.0 mock exam, 40 questions in 60 minutes | AITesterPath</title>
+  <meta name="description" content="A free, timed CT-AI v2.0 mock exam: 40 practice questions across all seven chapters, scored out of 44 with the 29-point pass mark, and a full answer review.">
+  <meta name="theme-color" content="#1b4a6b">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/sw-register.js"></script>
+  <script type="module" src="js/mock.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="./">AITesterPath</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="./">Chapters</a></li>
+        <li><a href="start-here.html">Start here</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>Mock exam</h1>
+
+    <section id="mock-start" aria-labelledby="mock-start-title">
+      <p class="lede">A timed practice run in the shape of the real exam. Every attempt draws a new mix of questions.</p>
+      <h2 id="mock-start-title">How it works</h2>
+      <ul>
+        <li><strong>40 questions in 60 minutes</strong>, the structure ISTQB® publishes for CT-AI v2.0. If the exam is not in your first language, you are allowed 25% more time: tick the box below for 75 minutes.</li>
+        <li>Questions are spread across the chapters in proportion to their training time in the syllabus, and include one question for each of the four K3 (apply) objectives.</li>
+        <li><strong>Scored out of 44 points; 29 is a pass</strong>, as published. How the real exam assigns its extra points is not stated there; here each K3 question is worth 2 points, which gives the same total.</li>
+        <li>You can move between questions, change answers and flag questions for review. When you finish, or time runs out, you see your score, a chapter breakdown and an explanation for every answer.</li>
+        <li>Nothing is saved. Leaving the page ends the attempt.</li>
+      </ul>
+      <p>These are our own practice questions, not real exam questions. Check the current exam rules with your exam provider.</p>
+      <p>
+        <input type="checkbox" id="mock-long-time">
+        <label for="mock-long-time">Use the 75-minute time limit</label>
+      </p>
+      <p><button type="button" class="button" id="mock-begin" disabled>Start the mock exam</button></p>
+      <p id="mock-status" class="question-count" role="status">Loading the questions…</p>
+      <noscript><p class="notice">The mock exam needs JavaScript. The study notes work without it.</p></noscript>
+    </section>
+
+    <div id="mock"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial practice questions based on the ISTQB® CT-AI Syllabus v2.0. Not affiliated with ISTQB. These are not real exam questions. The ISTQB® name is a registered trademark of the International Software Testing Qualifications Board.</p>
+    <p><a href="start-here.html">Start here</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>
