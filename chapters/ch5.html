@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chapter 5: Input data testing for ML systems, CT-AI v2.0 study notes | AITesterPath</title>
+  <meta name="description" content="CT-AI v2.0 Chapter 5 in plain language: input data risks, testing for bias and disparate impact analysis, data pipeline testing, data representativeness, dataset constraint testing with examples, and label correctness testing.">
+  <meta name="theme-color" content="#1b4a6b">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../">AITesterPath</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Chapters</a></li>
+        <li><a href="../start-here.html">Start here</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>Chapter 5: Input Data Testing for Machine Learning Systems</h1>
+    <p class="lede">A model is only as good as its data. This chapter covers how to test the data used for training, testing and live predictions: for bias, through the pipeline, for how well it matches reality, against rules, and for wrong labels. About 180 minutes in the syllabus.</p>
+    <p><a class="button" href="../practice.html?ch=5">Practise Chapter 5</a></p>
+
+    <nav aria-label="Topics in this chapter">
+      <ol>
+        <li><a href="#s5-1-1">Input data risks and mitigations</a></li>
+        <li><a href="#s5-1-2">Testing for bias</a></li>
+        <li><a href="#s5-1-3">Data pipeline testing</a></li>
+        <li><a href="#s5-1-4">Testing for data representativeness</a></li>
+        <li><a href="#s5-1-5">Dataset constraint testing</a></li>
+        <li><a href="#s5-1-6">Label correctness testing</a></li>
+        <li><a href="#hands-on">Hands-on exercise</a></li>
+      </ol>
+    </nav>
+
+    <p>Input data testing checks that the data an ML system uses to train, test and predict is good enough. The tools are reviews, statistical techniques such as bias testing, exploratory data analysis (EDA) on the training data, and both static and dynamic tests on the data pipeline.</p>
+
+    <section id="s5-1-1" data-section="5.1.1">
+      <h2>Input data risks and mitigations</h2>
+      <p class="question-ref">Syllabus v2.0 §5.1.1 · AI-5.1.1 (K2)</p>
+      <p>Each kind of data risk has a matching kind of test. Learn the pairs:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Risk</th><th scope="col">Test that mitigates it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Bias from defects in the training data, or unfairness built into the algorithm, model or framework</td><td>Testing for bias (§5.1.2)</td></tr>
+            <tr><td>Data from untrustworthy sources; badly managed data</td><td>Data provenance testing</td></tr>
+            <tr><td>Poisoned training data</td><td>A/B testing, data provenance testing, EDA, and attacks during red teaming</td></tr>
+            <tr><td>Inconsistent data, values out of range, wrong data types</td><td>Dataset constraint testing (§5.1.5)</td></tr>
+            <tr><td>Poor choice of features</td><td>Feature testing</td></tr>
+            <tr><td>Imbalanced classes, skew from augmentation, missing data, only some use cases covered, not the full range of values</td><td>Data representativeness testing (§5.1.4)</td></tr>
+            <tr><td>Poor labelling guidelines, ambiguous data, inaccurate or inconsistent labels</td><td>Label correctness testing (§5.1.6)</td></tr>
+            <tr><td>Pipeline failures from poor design or integration, data quality defects in its output, slow operation, security breaches or uncontrolled changes</td><td>Data pipeline testing (§5.1.3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s5-1-2" data-section="5.1.2">
+      <h2>Testing for bias</h2>
+      <p class="question-ref">Syllabus v2.0 §5.1.2 · AI-5.1.2 (K2)</p>
+      <p><strong>Bias</strong> here means unfair, non-random differences in how people are treated because of sensitive attributes such as gender, age or race. It is often illegal and makes the system discriminatory. It comes from two main places:</p>
+      <ul>
+        <li><strong>Data bias</strong>: defects in the training data, such as data that is unrepresentative, reflects historical prejudice, or has been deliberately poisoned.</li>
+        <li><strong>Algorithmic bias</strong>: defects in the algorithm, model or framework that build in unfairness, such as a credit-score cut-off in a loan system.</li>
+      </ul>
+      <p>Ways to test for it:</p>
+      <ul>
+        <li><strong>Review the ML workflow</strong>, especially data preparation, for places bias could creep in.</li>
+        <li><strong>Review the dataset documentation</strong>: how the data was collected and labelled, and which groups it represents.</li>
+        <li><strong>Static analysis</strong> of the data preparation code and model code, looking for anti-patterns and mishandled sensitive attributes.</li>
+        <li><strong>EDA</strong> of the training data, with charts and clustering, to reveal imbalance, skew or odd groupings across sensitive attributes.</li>
+        <li><strong>Dynamic testing</strong>: run a known unbiased, representative dataset through the system and look for statistically significant differences in outcomes between groups. This catches bias whether it came from the data or the model.</li>
+        <li><strong>Label correctness testing</strong>, to find wrong labels that teach the model false links between a sensitive attribute and an outcome.</li>
+        <li><strong>Disparate impact analysis</strong>, in four steps:
+          <ol>
+            <li>Identify the model's sensitive attributes.</li>
+            <li>Create <em>counterfactuals</em>: copies of inputs with only a sensitive attribute changed, such as a loan application with the gender switched.</li>
+            <li>Run the counterfactuals through the model.</li>
+            <li>Analyse many such tests to reach a statistically significant result: if changing the attribute changes the outcome, the model is biased.</li>
+          </ol>
+          It also works for combinations of attributes, which can expose hidden bias. Make sure the counterfactuals are realistic, or the model may react to the oddness of the input rather than to bias.
+        </li>
+      </ul>
+    </section>
+
+    <section id="s5-1-3" data-section="5.1.3">
+      <h2>Data pipeline testing</h2>
+      <p class="question-ref">Syllabus v2.0 §5.1.3 · AI-5.1.3 (K2)</p>
+      <p>The pipeline is tested in layers, from design to production:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Layer</th><th scope="col">What is tested</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Design reviews</td><td>The pipeline design, during the design phase.</td></tr>
+            <tr><td>Component testing</td><td>Data ingestion, transformation scripts and sensor interfaces, using code reviews, static analysis and hardware tests. Checks transformation logic, validation rules, error handling, and weaknesses that could let in malware or poisoned data.</td></tr>
+            <tr><td>Component integration testing</td><td>Data flows correctly across internal interfaces and is interpreted correctly; finds mismatched interfaces and wrong assumptions between components.</td></tr>
+            <tr><td>System testing</td><td>The whole pipeline: a smoke test first, then functional tests (transformations, routing), non-functional tests (load, scalability, security), <strong>fault injection</strong> with bad or corrupted data to test robustness, and <strong>back-to-back testing</strong> of the operational pipeline against the training pipeline.</td></tr>
+            <tr><td>System integration testing</td><td>Interaction with external data sources, storage, monitoring tools and consumers such as ML models.</td></tr>
+            <tr><td>Testing in production</td><td>Back-to-back testing against previous versions, A/B testing of new versions against a baseline, and tools that monitor behaviour, performance and defects in real time.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Configuration management reviews</strong> check that the right versions of pipeline code, configuration and datasets are used in training, testing and production.</p>
+      <p>Match the testing to the pipeline's purpose. Training pipelines are often exploratory prototypes, so their testing may focus on data integrity. Operational pipelines need reliability, performance and maintainability first.</p>
+    </section>
+
+    <section id="s5-1-4" data-section="5.1.4">
+      <h2>Testing for data representativeness</h2>
+      <p class="question-ref">Syllabus v2.0 §5.1.4 · AI-5.1.4 (K2)</p>
+      <p>This checks how closely the training, validation and test data match the real data the model will meet. It looks for skew, missing data, uneven feature distributions, scenarios that are not covered, and imbalanced classes. Three steps:</p>
+      <ol>
+        <li><strong>Define the target population.</strong> Understand the use cases and operating context, the users and environments, and the expected data distributions and critical edge cases. Find these by asking domain experts, analysing data from existing or similar systems, and using trusted benchmark datasets (for example from NIST). Then use <strong>stratified sampling</strong> of this reference data to build a baseline that covers every relevant subgroup.</li>
+        <li><strong>Analyse the data's characteristics.</strong> Use EDA on both the datasets under test and the reference data, with histograms, scatter plots and similar. Look at relationships between features, especially correlations worth keeping, and find anomalies, gaps and odd concentrations.</li>
+        <li><strong>Apply statistical tests.</strong> Compare distributions with formal tests such as <strong>chi-squared</strong> and <strong>Kolmogorov-Smirnov</strong>, check for imbalance (especially in classification), and confirm both typical and edge cases are covered.</li>
+      </ol>
+      <p>Do this <em>before</em> training, so you don't build a model on the wrong data. After release, keep monitoring live input data for changes that signal <strong>data drift</strong> (chapter 6).</p>
+    </section>
+
+    <section id="s5-1-5" data-section="5.1.5">
+      <h2>Dataset constraint testing</h2>
+      <p class="question-ref">Syllabus v2.0 §5.1.5 · AI-5.1.5 (K3)</p>
+      <p>This checks that a dataset obeys rules defined in advance, so the data is complete and consistent. The rules act like a database schema: a logical model of what correct data looks like. Expect to apply these in the exam.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Kind</th><th scope="col">Constraint</th><th scope="col">Checks that…</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="3">Single-value (one value in one record)</td><td>Missing</td><td>no values or attributes are missing</td></tr>
+            <tr><td>Range</td><td>a value is within its allowed range</td></tr>
+            <tr><td>Type</td><td>a value has the right type, such as an integer and not text or a decimal</td></tr>
+            <tr><td rowspan="5">Multi-value (one attribute across many records)</td><td>Sum</td><td>the total equals, exceeds or stays under a set value</td></tr>
+            <tr><td>Count</td><td>the number of non-null values equals, exceeds or stays under a set value</td></tr>
+            <tr><td>Duplicate</td><td>identical or near-identical values or records stay within a limit (often zero)</td></tr>
+            <tr><td>Useful</td><td>an attribute has some repeated values; if every value is unique, like an ID or timestamp, there is no pattern to learn</td></tr>
+            <tr><td>Outlier</td><td>statistical outliers are flagged</td></tr>
+            <tr><td rowspan="2">Comparison (between attributes)</td><td>Greater than</td><td>one attribute's value is greater than another's</td></tr>
+            <tr><td>Correlate</td><td>one attribute's values correlate with another's</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Applying it: a dataset of delivery records</h3>
+      <ul>
+        <li>Every record has a delivery time → <strong>missing</strong>.</li>
+        <li>Parcel weight is between 0.1 and 30 kg → <strong>range</strong>.</li>
+        <li>Number of items is a whole number → <strong>type</strong>.</li>
+        <li>The day's deliveries for one van weigh no more than 800 kg in total → <strong>sum</strong>.</li>
+        <li>No order number appears twice → <strong>duplicate</strong>.</li>
+        <li>The tracking-number column is dropped as a feature because every value is different → <strong>useful</strong>.</li>
+        <li>Delivered time is later than dispatched time → <strong>greater than</strong>.</li>
+        <li>Longer distances go with longer delivery times → <strong>correlate</strong>.</li>
+      </ul>
+      <p>You could check constraints by hand, but datasets are large, so in practice the checks are automated in the data pipeline. The tool reports training-data anomalies to data scientists and live-data problems to operations staff.</p>
+    </section>
+
+    <section id="s5-1-6" data-section="5.1.6">
+      <h2>Label correctness testing</h2>
+      <p class="question-ref">Syllabus v2.0 §5.1.6 · AI-5.1.6 (K2)</p>
+      <p>Supervised learning depends on correct labels. Wrong or inconsistent labels directly harm how well the model performs and generalises. Approaches:</p>
+      <ul>
+        <li><strong>Expert review</strong>: domain experts or trained annotators check a sample of labels against their knowledge and the guidelines.</li>
+        <li><strong>Multiple annotation</strong>: several annotators label the same items independently and the results are compared, a form of back-to-back testing. Disagreements point to problems. <strong>Inter-annotator agreement (IAA)</strong>, measured by simple percentage agreement or Cohen's kappa, shows how consistent they are; low IAA suggests poor guidelines, ambiguous data or poor annotation.</li>
+        <li><strong>Risk-based prioritisation</strong>: focus reviews and multiple annotation on items most likely to be mislabelled (ambiguous ones, or ones near a class boundary) and on data that matters most for success or safety.</li>
+        <li><strong>Data distribution analysis</strong>: compare the label distribution with similar datasets to spot anomalies.</li>
+        <li><strong>Automated rule-based tests</strong>: check labels against rules, such as bounding boxes in images not overlapping or running past the image edge.</li>
+        <li><strong>Model loss analysis</strong>: items with high loss during training, where the model's prediction is far from the label, may be mislabelled.</li>
+        <li><strong>Model confidence analysis</strong>: items the trained model is unsure about may be mislabelled, ambiguous, or unlike the training data.</li>
+      </ul>
+      <p>Combining approaches works best: expert review early to set clear guidelines, IAA from multiple annotation to refine the process, then model-based checks as the model develops.</p>
+    </section>
+
+    <section id="hands-on" data-section="5.1.7">
+      <h2>Hands-on exercise</h2>
+      <p>§5.1.7 is a practical exercise done in a training course, not tested by multiple-choice questions: run input data tests on a given dataset, such as a table, for missing data, duplicates and outliers.</p>
+    </section>
+
+    <h2>Key points</h2>
+    <ul>
+      <li>Match each data risk to its test: bias, provenance, constraint, feature, representativeness, label and pipeline testing.</li>
+      <li>Bias comes from data or from the algorithm; disparate impact analysis changes one sensitive attribute and looks for a significant change in outcome.</li>
+      <li>Pipelines are tested at every level, with fault injection, back-to-back and A/B testing, and configuration management reviews.</li>
+      <li>Representativeness: define the target population, analyse with EDA, test statistically (chi-squared, Kolmogorov-Smirnov), before training.</li>
+      <li>Constraints are single-value, multi-value or comparison; automate them in the pipeline.</li>
+      <li>Labels: expert review, multiple annotation with IAA, risk-based focus, distributions, rules, loss and confidence.</li>
+    </ul>
+
+    <p><a class="button" href="../practice.html?ch=5">Practise Chapter 5</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial study notes based on the ISTQB® CT-AI Syllabus v2.0. Not affiliated with ISTQB. The ISTQB® name is a registered trademark of the International Software Testing Qualifications Board.</p>
+    <p><a href="../start-here.html">Start here</a> · <a href="../privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>

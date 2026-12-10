@@ -1,0 +1,197 @@
+[
+  {
+    "id": "ch5-001",
+    "lo": "AI-5.1.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A team suspects that some of its training data was bought from an unreliable broker. Which test mainly addresses this risk?",
+    "options": [
+      "Label correctness testing",
+      "Data provenance testing",
+      "Dataset constraint testing",
+      "Feature testing"
+    ],
+    "answer": 1,
+    "explain": "Data acquired from untrustworthy sources, or poorly managed data, is mitigated by data provenance testing. Label correctness testing (A) targets wrong or inconsistent labels. Dataset constraint testing (C) targets inconsistent, out-of-range or wrongly typed data. Feature testing (D) targets poor feature selection."
+  },
+  {
+    "id": "ch5-002",
+    "lo": "AI-5.1.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A fraud dataset has very few examples of fraud compared with normal transactions. Which test addresses this risk?",
+    "options": [
+      "Data pipeline testing",
+      "Data provenance testing",
+      "Label correctness testing",
+      "Data representativeness testing"
+    ],
+    "answer": 3,
+    "explain": "An imbalanced dataset that does not cover all target classes well is mitigated by data representativeness testing. Pipeline testing (A) targets failures in the pipeline. Provenance testing (B) targets untrustworthy sources. Label correctness testing (C) targets wrong labels."
+  },
+  {
+    "id": "ch5-003",
+    "lo": "AI-5.1.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "In disparate impact analysis for a loan-approval model, what does the tester do?",
+    "options": [
+      "Remove all sensitive attributes from the training data and retrain.",
+      "Create copies of applications with only a sensitive attribute changed, run them through the model, and check over many tests whether the outcome changes significantly.",
+      "Compare the model's accuracy on the training and test datasets.",
+      "Ask several annotators to label the same applications."
+    ],
+    "answer": 1,
+    "explain": "Disparate impact analysis identifies sensitive attributes, generates counterfactuals that change only those attributes, runs them through the model, and analyses many results for a statistically significant change, which signals bias. Removing attributes and retraining (A) is a possible fix, not this test. Comparing training and test accuracy (C) checks for overfitting. Multiple annotation (D) checks labels."
+  },
+  {
+    "id": "ch5-004",
+    "lo": "AI-5.1.2",
+    "k": "K2",
+    "level": "hard",
+    "stem": "A loan system rejects every applicant below a fixed credit-score cut-off, which disadvantages one group even though the training data is fair. What kind of bias is this, and which test would detect it whatever its source?",
+    "options": [
+      "Data bias; detected only by reviewing the dataset documentation.",
+      "Algorithmic bias; detected by dynamic testing with a known unbiased, representative dataset and checking for significant differences in outcomes between groups.",
+      "Data bias; detected by dataset constraint testing.",
+      "No bias, because the training data is fair."
+    ],
+    "answer": 1,
+    "explain": "A built-in decision threshold that creates unfairness is algorithmic bias. Dynamic testing with an unbiased, representative dataset detects bias in the outputs whether it came from the data or the model. It is not data bias, and reviewing documentation (A) would not find a threshold in the logic, nor would constraint testing (C), which checks data rules. Fair data does not rule out bias added by the algorithm (D)."
+  },
+  {
+    "id": "ch5-005",
+    "lo": "AI-5.1.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "During system testing of a data pipeline, testers feed it corrupted and malformed records to see whether data integrity holds. What is this called?",
+    "options": [
+      "Fault injection testing",
+      "Smoke testing",
+      "A/B testing",
+      "Configuration management review"
+    ],
+    "answer": 0,
+    "explain": "Fault injection testing measures pipeline robustness by simulating defective input. Smoke testing (B) just confirms basic functionality first. A/B testing (C) compares a new version with a baseline in production. A configuration management review (D) checks that the right versions of code, configuration and data are used."
+  },
+  {
+    "id": "ch5-006",
+    "lo": "AI-5.1.3",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A team wants to confirm that its operational data pipeline transforms data in the same way as the pipeline used for training. Which technique does the syllabus suggest?",
+    "options": [
+      "Disparate impact analysis",
+      "Model loss analysis",
+      "Back-to-back testing of the operational pipeline against the training pipeline",
+      "Expert review of labels"
+    ],
+    "answer": 2,
+    "explain": "In pipeline system testing, back-to-back testing compares the operational pipeline with the training pipeline to check they behave consistently. Disparate impact analysis (A) tests for bias. Model loss analysis (B) looks for mislabelled data. Expert review (D) checks labels, not pipelines."
+  },
+  {
+    "id": "ch5-007",
+    "lo": "AI-5.1.4",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which pair of techniques does the syllabus name for formally comparing the distribution of a training dataset with reference data?",
+    "options": [
+      "Cohen's kappa and percentage agreement",
+      "Neuron coverage and neuron boundary coverage",
+      "Precision and recall",
+      "Chi-squared and Kolmogorov-Smirnov tests"
+    ],
+    "answer": 3,
+    "explain": "Chi-squared and Kolmogorov-Smirnov are the formal statistical tests named for comparing distributions in representativeness testing. Cohen's kappa and percentage agreement (A) measure agreement between annotators. Neuron coverage measures (B) are for neural networks. Precision and recall (C) measure classifier performance."
+  },
+  {
+    "id": "ch5-008",
+    "lo": "AI-5.1.4",
+    "k": "K2",
+    "level": "easy",
+    "stem": "When should data representativeness testing be done?",
+    "options": [
+      "Before the model is trained, with the properties of live data then monitored after deployment to detect drift.",
+      "Only after the model has been deployed.",
+      "Only if the model fails its acceptance tests.",
+      "Never, if the dataset is large enough."
+    ],
+    "answer": 0,
+    "explain": "It should be done before training so that models are not built on unrepresentative data, and live input data is then monitored for drift. Waiting until after deployment (B) or a failure (C) is too late. A large dataset can still be unrepresentative (D)."
+  },
+  {
+    "id": "ch5-009",
+    "lo": "AI-5.1.5",
+    "k": "K3",
+    "level": "medium",
+    "stem": "A hospital dataset must have a patient age between 0 and 120 in every record. Which dataset constraint is this?",
+    "options": [
+      "Sum",
+      "Correlate",
+      "Range",
+      "Useful"
+    ],
+    "answer": 2,
+    "explain": "A rule that a single value lies within given limits is a range constraint, a single-value constraint. Sum (A) is about the total across many records. Correlate (B) compares two attributes. Useful (D) checks that an attribute has some repeated values."
+  },
+  {
+    "id": "ch5-010",
+    "lo": "AI-5.1.5",
+    "k": "K3",
+    "level": "medium",
+    "stem": "In an employee dataset, every record's end date must be later than its start date. Which constraint should the tester define?",
+    "options": [
+      "Duplicate",
+      "Greater than",
+      "Type",
+      "Count"
+    ],
+    "answer": 1,
+    "explain": "Checking that one attribute's value is larger than another's is a greater-than comparison constraint. Duplicate (A) looks for repeated records. Type (C) checks a value's data type. Count (D) checks how many non-null values there are."
+  },
+  {
+    "id": "ch5-011",
+    "lo": "AI-5.1.5",
+    "k": "K3",
+    "level": "hard",
+    "stem": "A training dataset includes a \"transaction ID\" column in which every value is different. Which constraint would flag this column, and why?",
+    "options": [
+      "Outlier, because unique values are always statistical outliers.",
+      "Missing, because the IDs have no meaning.",
+      "Duplicate, because IDs must appear at least twice.",
+      "Useful, because an attribute where every value is unique offers no pattern for the model to learn."
+    ],
+    "answer": 3,
+    "explain": "The useful constraint checks that an attribute has some repeated values; a column of unique IDs or timestamps usually gives the model nothing to learn. Unique values are not automatically outliers (A). The values are present, so they are not missing (B). The duplicate constraint limits repeats, usually to zero, rather than requiring them (C)."
+  },
+  {
+    "id": "ch5-012",
+    "lo": "AI-5.1.6",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Three annotators independently label the same 500 medical images, and their inter-annotator agreement turns out to be low. What could this indicate?",
+    "options": [
+      "Poor labelling guidelines, ambiguous data or poor annotation",
+      "That the model is overfitted",
+      "That the data pipeline has a performance problem",
+      "That the dataset is perfectly labelled"
+    ],
+    "answer": 0,
+    "explain": "Low inter-annotator agreement can point to defective labelling guidelines, ambiguous data or poor annotation. It says nothing directly about overfitting (B) or pipeline performance (C). Low agreement is a warning sign, not evidence of perfect labels (D)."
+  },
+  {
+    "id": "ch5-013",
+    "lo": "AI-5.1.6",
+    "k": "K2",
+    "level": "medium",
+    "stem": "During training, a few images keep producing very high loss: the model's predictions stay far from their labels. What does label correctness testing suggest?",
+    "options": [
+      "Add more neurons until the loss falls.",
+      "Remove these images without checking them.",
+      "Treat them as possibly mislabelled and investigate their labels.",
+      "Ignore them, because high loss is normal for every image."
+    ],
+    "answer": 2,
+    "explain": "In model loss analysis, data points with high loss during training can indicate mislabelling, so they are candidates to investigate. Changing the network (A) does not address a possible label defect. Deleting them unchecked (B) could remove valid hard cases. Consistently high loss for particular items is a signal, not something to ignore (D)."
+  }
+]
