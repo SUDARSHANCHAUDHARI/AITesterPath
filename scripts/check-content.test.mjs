@@ -1,0 +1,156 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+import {
+  indexSyllabus,
+  checkQuestions,
+  checkCoverage,
+  checkGlossary,
+  checkPage,
+  checkScript,
+  buildRunIndex,
+  findCopiedRuns,
+  run,
+  FOOTER_MARKER,
+} from "./check-content.mjs";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const syllabus = JSON.parse(await readFile(resolve(root, "data/syllabus.json"), "utf8"));
+const syl = indexSyllabus(syllabus);
+
+function question(overrides = {}) {
+  return {
+    id: "ch1-001",
+    lo: "AI-1.1.1",
+    k: "K2",
+    level: "easy",
+    stem: "Which statement fits a conventional system?",
+    options: ["Option one", "Option two", "Option three", "Option four"],
+    answer: 1,
+    explain: "Because option two is the only one that fits.",
+    ...overrides,
+  };
+}
+
+test("syllabus map has 7 chapters, 43 examinable and 8 hands-on objectives", () => {
+  assert.equal(syllabus.chapters.length, 7);
+  const all = [...syl.los.values()];
+  assert.equal(all.filter((lo) => lo.examinable).length, 43);
+  assert.equal(all.filter((lo) => !lo.examinable).length, 8);
+  assert.equal(all.filter((lo) => lo.k === "K3").length, 4);
+  for (const [id, lo] of syl.los) {
+    assert.equal(id.replace(/^(AI|HO)-/, ""), lo.section, `${id} should map to section ${lo.section}`);
+  }
+});
+
+test("a valid question passes and counts toward its objective", () => {
+  const { errors, perLo } = checkQuestions([question()], "data/questions/ch1.json", syl);
+  assert.deepEqual(errors, []);
+  assert.equal(perLo.get("AI-1.1.1"), 1);
+});
+
+test("unknown, hands-on and wrong-chapter objectives are rejected", () => {
+  const cases = [
+    [question({ lo: "AI-9.9.9" }), /unknown learning objective/],
+    [question({ lo: "HO-3.1.3", k: "H2", id: "x1" }), /hands-on objective/],
+    [question({ lo: "AI-2.1.1", id: "x2" }), /belongs to chapter 2/],
+    [question({ k: "K3", id: "x3" }), /k is "K3" but AI-1.1.1 is K2/],
+  ];
+  for (const [q, pattern] of cases) {
+    const { errors } = checkQuestions([q], "data/questions/ch1.json", syl);
+    assert.ok(errors.some((e) => pattern.test(e)), `expected ${pattern} in ${JSON.stringify(errors)}`);
+  }
+});
+
+test("shape errors are reported", () => {
+  const cases = [
+    [question({ options: ["a", "b", "c"] }), /exactly 4 non-empty options/],
+    [question({ options: ["a", "b", "c", "A"] }), /different from each other/],
+    [question({ answer: 4 }), /index from 0 to 3/],
+    [question({ answer: "1" }), /index from 0 to 3/],
+    [question({ explain: " " }), /missing explain/],
+    [question({ stem: "" }), /missing stem/],
+    [question({ level: "expert" }), /level must be/],
+    [question({ id: "" }), /missing id/],
+  ];
+  for (const [q, pattern] of cases) {
+    const { errors } = checkQuestions([q], "data/questions/ch1.json", syl);
+    assert.ok(errors.some((e) => pattern.test(e)), `expected ${pattern} in ${JSON.stringify(errors)}`);
+  }
+});
+
+test("duplicate ids are caught across files", () => {
+  const seen = new Set();
+  checkQuestions([question()], "data/questions/ch1.json", syl, seen);
+  const { errors } = checkQuestions([question()], "data/questions/ch1.json", syl, seen);
+  assert.ok(errors.some((e) => /duplicate id/.test(e)));
+});
+
+test("a non-array question file is an error, not a crash", () => {
+  const { errors } = checkQuestions({ questions: [] }, "data/questions/ch1.json", syl);
+  assert.match(errors[0], /must be a JSON array/);
+});
+
+test("thin coverage warns by default and fails with strict", () => {
+  const perLo = new Map([["AI-1.1.1", 2]]);
+  const loose = checkCoverage(perLo, syl);
+  assert.equal(loose.errors.length, 0);
+  assert.equal(loose.warnings.length, 42);
+  const strict = checkCoverage(perLo, syl, { strict: true });
+  assert.equal(strict.errors.length, 42);
+});
+
+test("glossary entries need a term, definition and known section", () => {
+  const ok = [{ term: "Test oracle", definition: "A source used to decide the expected result.", section: "4.1.3" }];
+  assert.deepEqual(checkGlossary(ok, "data/glossary.json", syl), []);
+  const bad = [
+    { term: "Drift", definition: "", section: "6.1.7" },
+    { term: "drift", definition: "Change over time.", section: "9.9" },
+  ];
+  const errors = checkGlossary(bad, "data/glossary.json", syl);
+  assert.ok(errors.some((e) => /missing definition/.test(e)));
+  assert.ok(errors.some((e) => /duplicate term/.test(e)));
+  assert.ok(errors.some((e) => /unknown section "9.9"/.test(e)));
+});
+
+test("pages need known data-section values and the footer", () => {
+  const good = `<section data-section="1.1.2"></section><footer>Unofficial. ${FOOTER_MARKER}.</footer>`;
+  assert.deepEqual(checkPage(good, "chapters/ch1.html", syl), []);
+  const errors = checkPage(`<section data-section="1.9.9"></section>`, "chapters/ch1.html", syl);
+  assert.ok(errors.some((e) => /unknown data-section "1.9.9"/.test(e)));
+  assert.ok(errors.some((e) => /footer must include/.test(e)));
+});
+
+test("unsafe script patterns are rejected and safe DOM code passes", () => {
+  const unsafe = [
+    "el.innerHTML = q.stem;",
+    "el.outerHTML = x;",
+    "el.insertAdjacentHTML('beforeend', x);",
+    "document.write(x);",
+    "eval(code);",
+    "const f = new Function('return 1');",
+    "fetch('https://example.com/a.json');",
+  ];
+  for (const line of unsafe) {
+    assert.equal(checkScript(line, "js/x.js").length, 1, line);
+  }
+  const safe = "const p = document.createElement('p');\np.textContent = q.stem;\n// innerHTML is banned\nfetch('data/glossary.json');";
+  assert.deepEqual(checkScript(safe, "js/x.js"), []);
+});
+
+test("copied runs of 12 words are found, reworded text is not", () => {
+  const source = "A test oracle is a source used to determine the expected results to compare with the actual result.";
+  const index = buildRunIndex(source);
+  const copied = "Note: a test oracle is a source used to determine the expected results to compare, as stated.";
+  assert.equal(findCopiedRuns(copied, index).length, 1);
+  const own = "An oracle tells the tester what the right outcome should be, so the actual outcome can be judged.";
+  assert.equal(findCopiedRuns(own, index).length, 0);
+  assert.equal(findCopiedRuns("<p>A test <em>oracle</em> is a source used to determine the expected results to</p>", index).length, 1);
+});
+
+test("the repository as committed passes", async () => {
+  const { errors } = await run(root);
+  assert.deepEqual(errors, []);
+});
