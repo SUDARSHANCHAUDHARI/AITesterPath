@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ch7-001",
+    "lo": "AI-7.1.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A team suspects that the examples were split wrongly between the training, validation and test datasets. Which mitigation does the syllabus give for this risk?",
+    "options": [
+      "Usability testing",
+      "Canary testing",
+      "Data allocation review",
+      "Cross-device testing"
+    ],
+    "answer": 2,
+    "explain": "Defective allocation of data to training, validation and test datasets is mitigated by a data allocation review. Usability testing (A) targets a framework that is hard to use. Canary testing (B) is a deployment test with a small share of live traffic. Cross-device testing (D) checks the system works across deployment targets."
+  },
+  {
+    "id": "ch7-002",
+    "lo": "AI-7.1.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A team worries that the ML framework itself calculates evaluation metrics incorrectly. What does the syllabus suggest?",
+    "options": [
+      "Review the framework's evaluation code and cross-check its results, for example against manual benchmarks.",
+      "Switch off evaluation and rely on training accuracy.",
+      "Run installability testing.",
+      "Run shadow testing in production."
+    ],
+    "answer": 0,
+    "explain": "A defective evaluation implementation in the framework is mitigated by reviewing the evaluation code and cross-checking its results, for example with manual benchmarks. Relying on training accuracy (B) hides the problem. Installability testing (C) checks installation, not metric correctness. Shadow testing (D) compares a new model with the live one."
+  },
+  {
+    "id": "ch7-003",
+    "lo": "AI-7.1.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which pair of mitigations does the syllabus give for a poor choice of hyperparameters, such as the learning rate or network structure?",
+    "options": [
+      "Security testing and usability testing",
+      "Smoke testing and rollback testing",
+      "Framework documentation review and API testing",
+      "ML functional performance testing and A/B testing"
+    ],
+    "answer": 3,
+    "explain": "Sub-optimal hyperparameter selection is mitigated by ML functional performance testing and A/B testing. Security and usability testing (A) target framework weaknesses. Smoke and rollback testing (B) target installation and deployment problems. Documentation review and API testing (C) target poor documentation and API misuse."
+  },
+  {
+    "id": "ch7-004",
+    "lo": "AI-7.1.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A new fraud model receives copies of every live transaction alongside the current model, but its decisions are never sent to customers. The outputs of the two are compared. Which deployment test is this?",
+    "options": [
+      "Canary testing",
+      "Shadow testing",
+      "Rollback testing",
+      "Model conversion testing"
+    ],
+    "answer": 1,
+    "explain": "Shadow testing runs the new model in parallel on the same live requests without affecting live responses, so old and new can be compared at low risk. Canary testing (A) sends real users' traffic to the new model, but only a small share. Rollback testing (C) checks you can return to a stable state. Model conversion testing (D) checks a model after changing its format."
+  },
+  {
+    "id": "ch7-005",
+    "lo": "AI-7.1.2",
+    "k": "K2",
+    "level": "easy",
+    "stem": "When should rollback testing be carried out?",
+    "options": [
+      "Only after a deployment has already failed",
+      "Never, because rollback is automatic",
+      "Before deployment, to confirm that the system can return to a stable state if the deployment goes wrong",
+      "Only for the data pipeline, never for the model"
+    ],
+    "answer": 2,
+    "explain": "Rollback testing must be performed before deployment, to confirm rollback readiness. Waiting until a deployment fails (A) is too late. Rollback is not guaranteed to work and must be tested (B). It can cover just the model or the whole system, including the data pipeline (D)."
+  },
+  {
+    "id": "ch7-006",
+    "lo": "AI-7.1.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A model trained in one format is converted to a smaller format to run on phones. What does model conversion testing check?",
+    "options": [
+      "That the training data was labelled correctly",
+      "That the app can be uninstalled",
+      "That users prefer the new model in an A/B comparison",
+      "That the converted model keeps acceptable accuracy, consistent behaviour and efficiency, such as inference speed and memory use"
+    ],
+    "answer": 3,
+    "explain": "Model conversion testing verifies that after conversion to a deployment format the model keeps acceptable predictive accuracy, consistent behaviour and operational efficiency. Label correctness (A) is input data testing. Uninstalling (B) is part of installability testing. User preference comparisons (C) are A/B testing."
+  }
+]
