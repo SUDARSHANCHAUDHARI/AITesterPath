@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ch2-001",
+    "lo": "AI-2.1.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "A navigation app keeps giving correct routes when some of its GPS readings are missing or noisy. Which ISO/IEC 25059 characteristic does this show?",
+    "options": [
+      "Transparency",
+      "User controllability",
+      "AI robustness",
+      "Functional adaptability"
+    ],
+    "answer": 2,
+    "explain": "AI robustness is the ability to keep the expected level of correctness despite bad or missing input, interference or harsh conditions. Transparency (A) is about giving stakeholders the right information. User controllability (B) is about people being able to step in. Functional adaptability (D) is about adjusting to changes in the environment after release, not coping with bad input."
+  },
+  {
+    "id": "ch2-002",
+    "lo": "AI-2.1.1",
+    "k": "K2",
+    "level": "medium",
+    "stem": "In ISO/IEC 25059, how is AI functional correctness treated differently from functional correctness in conventional software?",
+    "options": [
+      "It accepts that some outputs will be wrong and judges the system against an agreed limit for incorrect results.",
+      "It requires the system to be correct for every input before release.",
+      "It is no longer measured, because AI output cannot be checked.",
+      "It only applies to systems that are not based on machine learning."
+    ],
+    "answer": 0,
+    "explain": "Because probabilistic AI cannot be perfectly accurate, the standard looks at both correct and incorrect outputs and sets thresholds for acceptable error. Demanding correctness for every input (B) is exactly what AI cannot promise. Correctness is still measured (C). The characteristic is aimed at AI systems such as ML ones (D)."
+  },
+  {
+    "id": "ch2-003",
+    "lo": "AI-2.1.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "A self-learning AI component controls part of a medical device. Why does its self-learning make the safety case harder?",
+    "options": [
+      "Self-learning systems cannot be tested before release.",
+      "Its behaviour gradually moves away from the behaviour that was tested before release, so the evidence from that testing loses value.",
+      "Self-learning makes the system fully deterministic.",
+      "Self-learning removes the need for training data."
+    ],
+    "answer": 1,
+    "explain": "Safety is normally shown by rigorous testing before release; a system that keeps learning drifts from that tested behaviour. Controlling what it learns from, or adding safety guards, can help. It can still be tested before release (A). Self-learning does not make a system deterministic (C) or remove the need for data (D)."
+  },
+  {
+    "id": "ch2-004",
+    "lo": "AI-2.1.2",
+    "k": "K2",
+    "level": "medium",
+    "stem": "Which statement about regulation of AI in safety-related systems is correct according to the syllabus?",
+    "options": [
+      "All mature functional safety standards already fully cover AI.",
+      "Explainable AI techniques such as LIME are widely available and have no effect on performance.",
+      "The EU AI Act treats AI used as a safety component, for example in cars or medical devices, as high-risk.",
+      "AI requirements are always fully written down before training starts."
+    ],
+    "answer": 2,
+    "explain": "The EU AI Act classes AI used as a safety component as high-risk, with strict development and testing requirements. Mature functional safety standards do not yet include AI, and some forbid it (A). Explainable AI techniques are not widely available and can reduce performance (B). AI requirements often start vague and are filled in by the training data (D)."
+  },
+  {
+    "id": "ch2-005",
+    "lo": "AI-2.2.1",
+    "k": "K2",
+    "level": "easy",
+    "stem": "Which is the best acceptance criterion for the AI functional correctness of an image classifier?",
+    "options": [
+      "The classifier must never make a mistake.",
+      "The classifier should be good enough for users.",
+      "The classifier must be built with a popular framework.",
+      "The classifier reaches at least 95% accuracy on the agreed test dataset."
+    ],
+    "answer": 3,
+    "explain": "AI acceptance criteria are usually statistical thresholds that can be measured, such as an accuracy figure on a defined dataset. \"Never make a mistake\" (A) is impossible for an AI system. \"Good enough\" (B) cannot be measured. The framework used (C) is a design choice, not a quality criterion."
+  },
+  {
+    "id": "ch2-006",
+    "lo": "AI-2.2.1",
+    "k": "K2",
+    "level": "hard",
+    "stem": "\"Before any trade the model marks as critical is executed, a human trader has 30 seconds to cancel it.\" Which characteristic does this acceptance criterion address?",
+    "options": [
+      "Intervenability",
+      "AI robustness",
+      "Functional adaptability",
+      "Transparency"
+    ],
+    "answer": 0,
+    "explain": "Intervenability is the degree to which an operator can step in in time to prevent harm, which is what a cancellation window before execution gives. Robustness (B) is about staying correct under bad conditions or input. Functional adaptability (C) is about the system adjusting itself to changes. Transparency (D) is about informing stakeholders."
+  }
+]
