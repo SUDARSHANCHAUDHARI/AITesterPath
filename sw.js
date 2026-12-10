@@ -6,16 +6,26 @@
 //
 // Bump CACHE when PRECACHE changes so old caches are removed on activate.
 
-const CACHE = "atp-v1";
+const CACHE = "atp-v2";
 const CACHE_PREFIX = "atp-";
 
 // Paths are relative to this file, so the site works under a subpath and on its own domain.
 const PRECACHE = [
   "./",
+  "index.html",
+  "start-here.html",
+  "privacy.html",
+  "practice.html",
+  "chapters/ch1.html",
+  "css/style.css",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "js/sw-register.js",
+  "js/progress.js",
+  "js/quiz.js",
+  "data/syllabus.json",
+  "data/questions/ch1.json",
 ];
 
 const OFFLINE_MESSAGE = "You are offline, and this page has not been saved on this device yet.";
