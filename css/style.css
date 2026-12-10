@@ -1,0 +1,407 @@
+/* Hallmark · genre: editorial · macrostructure: Index-First · theme: custom · enrichment: none · nav: N9 · footer: Ft1
+ * vibe: "calm study paper, ink blue, one amber mark"
+ * paper oklch(97% 0.008 95) · accent oklch(39% 0.07 243) ink-blue · mark oklch(81% 0.14 78) amber
+ * fonts: system serif (Iowan Old Style / Palatino / Georgia) + system sans for UI + system mono for ids
+ * axes: light / roman-serif / cool
+ */
+
+/* ---------- tokens ---------- */
+
+:root {
+  color-scheme: light dark;
+
+  --color-paper: oklch(97% 0.008 95);
+  --color-paper-2: oklch(94.5% 0.012 92);
+  --color-ink: oklch(24% 0.02 250);
+  --color-ink-muted: oklch(43% 0.02 250);
+  --color-rule: oklch(84% 0.012 90);
+  --color-accent: oklch(39% 0.07 243);
+  --color-accent-hover: oklch(31% 0.07 243);
+  --color-on-accent: oklch(97% 0.008 95);
+  --color-mark: oklch(81% 0.14 78);
+  --color-focus: oklch(55% 0.16 250);
+  --color-success: oklch(42% 0.1 150);
+  --color-success-bg: oklch(94% 0.04 150);
+  --color-error: oklch(45% 0.15 28);
+  --color-error-bg: oklch(94% 0.04 28);
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+
+  --measure: 68ch;
+  --page: 72rem;
+  --rule: 1px solid var(--color-rule);
+  --radius-sm: 4px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: oklch(20% 0.015 250);
+    --color-paper-2: oklch(24% 0.018 250);
+    --color-ink: oklch(93% 0.01 90);
+    --color-ink-muted: oklch(76% 0.015 90);
+    --color-rule: oklch(36% 0.02 250);
+    --color-accent: oklch(80% 0.08 240);
+    --color-accent-hover: oklch(88% 0.06 240);
+    --color-on-accent: oklch(20% 0.015 250);
+    --color-focus: oklch(78% 0.13 250);
+    --color-success: oklch(82% 0.1 150);
+    --color-success-bg: oklch(30% 0.05 150);
+    --color-error: oklch(80% 0.12 28);
+    --color-error-bg: oklch(30% 0.06 28);
+  }
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+  margin: 0 0 var(--space-md);
+}
+
+h2 {
+  font-size: var(--text-xl);
+  margin: var(--space-2xl) 0 var(--space-sm);
+}
+
+h3 {
+  font-size: var(--text-lg);
+  margin: var(--space-xl) 0 var(--space-xs);
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 var(--space-md);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* ---------- page frame ---------- */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -4rem;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-ui);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+.site-header,
+.site-footer,
+main {
+  width: min(100% - 2 * var(--space-lg), var(--page));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-xl);
+  padding: var(--space-lg) 0 var(--space-md);
+  border-bottom: var(--rule);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--color-mark);
+  vertical-align: 0.05em;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
+.site-nav a {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--color-ink);
+}
+
+main {
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+/* Keep the reading column left-aligned with the header; only the children get the measure. */
+.prose > * {
+  max-width: var(--measure);
+}
+
+.lede {
+  font-size: var(--text-lg);
+  color: var(--color-ink-muted);
+  max-width: var(--measure);
+}
+
+.site-footer {
+  padding: var(--space-lg) 0 var(--space-2xl);
+  border-top: var(--rule);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.site-footer p {
+  margin: 0 0 var(--space-xs);
+  max-width: var(--measure);
+}
+
+.site-footer a {
+  white-space: nowrap;
+}
+
+/* ---------- chapter index ---------- */
+
+.chapter-index {
+  list-style: none;
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  border-top: var(--rule);
+}
+
+.chapter-index li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: baseline;
+  padding: var(--space-md) 0;
+  border-bottom: var(--rule);
+}
+
+.chapter-index .num {
+  font-family: var(--font-mono);
+  color: var(--color-ink-muted);
+}
+
+.chapter-index .title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.chapter-index .meta {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.chapter-index .soon {
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 40rem) {
+  .chapter-index li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .chapter-index .meta {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* ---------- tables and notices ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  max-width: var(--measure);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
+th,
+td {
+  text-align: left;
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: var(--rule);
+  vertical-align: top;
+}
+
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.notice {
+  max-width: var(--measure);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-lg) 0;
+  background: var(--color-paper-2);
+  border-left: 3px solid var(--color-mark);
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-lg);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.button.secondary:hover {
+  background: var(--color-paper-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:active {
+    transform: none;
+  }
+}
