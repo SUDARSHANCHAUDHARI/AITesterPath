@@ -29,7 +29,7 @@
     <h1>Chapter 6: Model Testing for Machine Learning Systems</h1>
     <p class="lede">The techniques for testing the model itself: which test answers which risk, reviewing model documentation, measuring performance with statistics, attacking the model, metamorphic testing, drift, overfitting and underfitting, and comparing versions. About 225 minutes in the syllabus.</p>
     <p><a class="button" href="../practice.html?ch=6">Practise Chapter 6</a></p>
-    <p class="source-note">Read this chapter alongside the <a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">official ISTQB® CT-AI Syllabus v2.0</a>, free from ISTQB®. The section numbers below match it.</p>
+    <p class="source-note">Read this chapter alongside the <a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">official ISTQB® CT-AI Syllabus v2.0</a>, free from ISTQB®. The section numbers below match it, and the shaded line under each topic quotes its official learning objective, © ISTQB® and the syllabus authors.</p>
 
     <nav aria-label="Topics in this chapter">
       <ol>
@@ -49,6 +49,7 @@
     <section id="s6-1-1" data-section="6.1.1">
       <h2>Model risks and mitigations</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.1 · AI-6.1.1 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.1"><p>Give examples of test approaches used for risk mitigation of ML models</p></blockquote>
       <p>Model risks are functional (bias, overfitting, adversarial weakness), non-functional (robustness, performance efficiency) and about deployment. Each has a matching test:</p>
       <div class="table-wrap">
         <table>
@@ -80,6 +81,7 @@
     <section id="s6-1-2" data-section="6.1.2">
       <h2>Model documentation and review</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.2 · AI-6.1.2 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.2"><p>Explain the purpose and focus of reviewing ML model documentation</p></blockquote>
       <p>You cannot read a model the way you read source code: it is machine-generated, a black box, depends on its data, and changes often. So documentation is the main way developers, testers and regulators understand and trust it, tracing its behaviour, decision logic and data lineage. It is increasingly a legal need too: the EU AI Act requires transparency about decisions, limitations and interpretability, and for high-risk systems passing a documentation audit is often a condition of deployment.</p>
       <p>Known formats: <strong>Model Cards</strong> (short summaries of intended use, evaluation results and ethical points) and <strong>Datasheets for Datasets</strong> (why a dataset exists, what is in it, how it was collected and how it may be used).</p>
       <p>What good model documentation covers, usable as a review checklist:</p>
@@ -99,6 +101,7 @@
     <section id="s6-1-3" data-section="6.1.3">
       <h2>Statistical performance testing</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.3 · AI-6.1.3 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.3"><p>Explain how ML functional performance testing is carried out for probabilistic machine learning systems</p></blockquote>
       <p>ML functional performance testing measures accuracy, precision, recall, F1 and so on against the acceptance criteria. For a probabilistic system one pass or fail means little, so performance is measured statistically over a large, representative dataset.</p>
       <p>That needs <strong>acceptance criteria written in statistical terms</strong>: a metric, a <strong>margin of error (MoE)</strong> and a <strong>confidence level (CL)</strong>. From these you can work out the minimum number of tests. Running more tests lets you either keep the CL and shrink the MoE (a more <em>precise</em> result) or keep the MoE and raise the CL (a more <em>certain</em> result).</p>
       <p><strong>The syllabus example, summarised:</strong> for "98% accuracy, ±4%, at 95% confidence", about 601 tests are needed if you assume nothing about the true accuracy, and at least 589 must pass. If accuracy really is around 98%, uncertainty shrinks faster: the full 601 tests would give roughly ±1.1%, and <strong>sequential testing</strong>, which analyses results as they come in and stops once the evidence is enough, could reach ±4% after about 170 tests. A safety-critical "99% reliability at 95% confidence" needs 299 tests, every one passing.</p>
@@ -111,6 +114,7 @@
     <section id="s6-1-4" data-section="6.1.4">
       <h2>Adversarial testing</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.4 · AI-6.1.4 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.4"><p>Summarize adversarial testing of machine learning systems</p></blockquote>
       <p>Adversarial testing feeds the model inputs with small changes, often invisible to people, designed to make it predict wrongly. Inputs that succeed are <strong>adversarial examples</strong>, usually slightly altered real inputs. Finding them lets developers add safeguards and make the model more robust, whether against accidental adversarial examples or deliberate <strong>adversarial attacks</strong>. Creating good ones is technically hard, and attack methods keep changing.</p>
       <ul>
         <li><strong>Black-box</strong>: no knowledge of the model's insides. Either build an equivalent model whose insides you do know, craft attacks on it, and use them on the real model, relying on <strong>transferability</strong> (similar models share decision boundaries); or use brute force, running huge numbers of tests hoping some hit.</li>
@@ -122,6 +126,7 @@
     <section id="s6-1-5" data-section="6.1.5">
       <h2>Metamorphic testing</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.5 · AI-6.1.5 (K3)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.5"><p>Use metamorphic testing to derive test cases for a given scenario</p></blockquote>
       <p>In <strong>metamorphic testing (MT)</strong> you take a <strong>source test case</strong>, usually one that has passed, and change it to create <strong>follow-up test cases</strong>. The change follows a <strong>metamorphic relation (MR)</strong>: a rule, based on a property the function must have, saying how a change to the input should change the expected output.</p>
       <p>MRs usually check one of three things:</p>
       <ul>
@@ -150,6 +155,7 @@
     <section id="s6-1-7" data-section="6.1.7">
       <h2>Drift testing</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.7 · AI-6.1.7 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.7"><p>Explain how drift testing is used on operational machine learning systems</p></blockquote>
       <ul>
         <li><strong>Data drift</strong>: the live input data changes statistically, for example because of changing user behaviour or the seasons. A spam filter meeting new kinds of phishing it never saw in training.</li>
         <li><strong>Concept drift</strong>: the link between input and correct output changes, so what the model learned no longer matches reality. After a new financial rule, a transaction type that was low-risk is now high-risk.</li>
@@ -164,6 +170,7 @@
     <section id="s6-1-8" data-section="6.1.8">
       <h2>Overfitting and underfitting</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.8 · AI-6.1.8 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.8"><p>Explain how overfitting and underfitting are detected by testing</p></blockquote>
       <p>A model can be overfitted, underfitted or "right-fitted". Test for the first two during training, evaluation and tuning.</p>
       <ul>
         <li><strong>Overfitting</strong>: the model has learned the training data too well, including its noise, so it generalises badly to new data. Detect it by testing on a separate test dataset not used in training, including some unusual examples. Performing much worse on the test data than on the validation data suggests overfitting.</li>
@@ -174,6 +181,7 @@
     <section id="s6-1-9" data-section="6.1.9">
       <h2>A/B testing</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.9 · AI-6.1.9 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.9"><p>Explain how A/B testing is used in the context of machine learning systems</p></blockquote>
       <p>A/B testing compares how two variants, A and B, respond to the same inputs to decide which is better. It is statistical, needing results from many runs. The classic example: half a mailing list gets offer A, half gets offer B, and the better response wins. Web companies do this live, sending different users to different versions.</p>
       <ul>
         <li>It eases the test oracle problem by using the existing system as a partial oracle.</li>
@@ -187,6 +195,7 @@
     <section id="s6-1-10" data-section="6.1.10">
       <h2>Back-to-back testing</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §6.1.10 · AI-6.1.10 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-6.1.10"><p>Explain how back-to-back testing is used in the context of machine learning systems</p></blockquote>
       <p>Back-to-back testing runs the same inputs through the system under test and an alternative version, the <strong>pseudo-oracle</strong>, and compares the outputs. The pseudo-oracle can be an existing system or one built for testing (which costs money).</p>
       <ul>
         <li>The two should <strong>not share components</strong>, or they may share a defect and agree while both are wrong, a real risk given how much reusable open-source AI is used. So the pseudo-oracle is often built by a different, ideally independent team, perhaps with a different framework, algorithm or settings. Conventional software solving the same problem can also serve.</li>

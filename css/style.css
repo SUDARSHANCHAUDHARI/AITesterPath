@@ -355,6 +355,20 @@ th.num {
   margin-bottom: 0;
 }
 
+/* Official learning objective, quoted from the syllabus (data-lo-quote). */
+.lo-quote {
+  max-width: var(--measure);
+  margin: var(--space-xs) 0 var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-paper-2);
+  font-style: italic;
+}
+
+.lo-quote p {
+  margin: 0;
+}
+
 /* ---------- buttons ---------- */
 
 .button {

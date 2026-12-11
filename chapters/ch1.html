@@ -29,7 +29,7 @@
     <h1>Chapter 1: Introduction to Artificial Intelligence</h1>
     <p class="lede">What makes an AI-based system different from ordinary software, the kinds of AI you will meet, and the hardware, tools and rules around them. About 120 minutes in the syllabus.</p>
     <p><a class="button" href="../practice.html?ch=1">Practise Chapter 1</a></p>
-    <p class="source-note">Read this chapter alongside the <a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">official ISTQB® CT-AI Syllabus v2.0</a>, free from ISTQB®. The section numbers below match it.</p>
+    <p class="source-note">Read this chapter alongside the <a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">official ISTQB® CT-AI Syllabus v2.0</a>, free from ISTQB®. The section numbers below match it, and the shaded line under each topic quotes its official learning objective, © ISTQB® and the syllabus authors.</p>
 
     <nav aria-label="Topics in this chapter">
       <ol>
@@ -47,6 +47,7 @@
     <section id="s1-1-1" data-section="1.1.1">
       <h2>AI-based and conventional systems</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §1.1.1 · AI-1.1.1 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-1.1.1"><p>Differentiate between AI-based systems and conventional systems</p></blockquote>
       <p>In ordinary software, a developer writes down every decision: if this, do that; repeat until done. You can read the code and trace exactly how an input turns into an output, so the behaviour is predictable.</p>
       <p>Most AI-based systems, and machine learning systems in particular, are not built that way. Nobody writes the rules. The system is shown examples and finds the patterns itself. A model that recognises cats has never been told what a cat looks like; it has seen thousands of labelled photos and learned what they have in common, and it applies that to photos it has never seen.</p>
       <p>Four differences follow from this:</p>
@@ -64,6 +65,7 @@
     <section id="s1-1-2" data-section="1.1.2">
       <h2>Narrow, general and super AI</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §1.1.2 · AI-1.1.2 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-1.1.2"><p>Distinguish between narrow AI, general AI, and super AI</p></blockquote>
       <p>The syllabus describes three levels of AI capability. Only the first one exists.</p>
       <ul>
         <li><strong>Narrow AI</strong> (also called weak AI) does a specific job within a limited area: recognising faces, transcribing speech, translating text. It can be extremely good at that job, but it cannot carry the skill over to something else. A face-recognition system cannot translate a sentence unless it is retrained for that. <em>Every AI system in use today is narrow AI.</em> The most advanced of them, built on today's generative models, are called <strong>frontier AI</strong>; they are very capable and quite autonomous, but they are still narrow.</li>
@@ -78,6 +80,7 @@
     <section id="s1-1-3" data-section="1.1.3">
       <h2>Types of AI technology</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §1.1.3 · AI-1.1.3 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-1.1.3"><p>Explain the different types of AI technologies</p></blockquote>
       <p><strong>Machine learning (ML)</strong> is the core branch: systems that build a model from data instead of being programmed rule by rule. Some keep learning while they run; others stay as they were trained until someone retrains them. There are three main approaches (chapter 3 goes deeper):</p>
       <ul>
         <li><strong>Supervised learning</strong> learns from labelled examples, for prediction and classification. Linear regression and decision trees are examples of algorithms.</li>
@@ -106,6 +109,7 @@
     <section id="s1-1-4" data-section="1.1.4">
       <h2>Generative AI</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §1.1.4 · AI-1.1.4 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-1.1.4"><p>Explain generative AI</p></blockquote>
       <p>Generative AI (GenAI) creates new content: text, images, video, music or other data. It learns from very large amounts of data and produces output that looks like that data. Many generative systems can also classify and predict.</p>
       <p>Three technologies do most of the work:</p>
       <ul>
@@ -126,6 +130,7 @@
     <section id="s1-1-5" data-section="1.1.5">
       <h2>Hardware for machine learning</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §1.1.5 · AI-1.1.5 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-1.1.5"><p>Compare the choices available for hardware to implement machine learning systems</p></blockquote>
       <p>Training a model and using it (inference) often happen on different hardware. A speech model may need cloud computing to train, then run on an ordinary phone.</p>
       <p>ML runs best on hardware that can:</p>
       <ul>
@@ -155,6 +160,7 @@
     <section id="s1-1-6" data-section="1.1.6">
       <h2>Developing and hosting AI models</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §1.1.6 · AI-1.1.6 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-1.1.6"><p>Compare the options for the development and hosting of AI models</p></blockquote>
       <p>An organisation can <strong>buy</strong> an AI-based system or <strong>build</strong> its own. Bought systems usually come as pretrained models or as AI as a Service (AIaaS), which gets them to market faster. Building your own, on your own servers or in a tailored cloud set-up, fits your needs better but takes specialist skills, in-house or outsourced.</p>
       <p>Where you <strong>develop</strong> (write and train) is one decision:</p>
       <ul>
@@ -177,6 +183,7 @@
     <section id="s1-1-7" data-section="1.1.7">
       <h2>ML development frameworks</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §1.1.7 · AI-1.1.7 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-1.1.7"><p>Summarize the functionality provided by ML development frameworks</p></blockquote>
       <p>An ML framework is a toolkit for building and training models. What it typically helps with:</p>
       <ul>
         <li><strong>Data handling</strong>: loading data and getting it into shape: cleaning, formatting, transforming.</li>
@@ -192,6 +199,7 @@
     <section id="s1-1-8" data-section="1.1.8">
       <h2>Regulations and standards for AI</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §1.1.8 · AI-1.1.8 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-1.1.8"><p>Explain how regulations and standards affect the development and testing of AI-based systems</p></blockquote>
       <p>Regulations and standards exist to build trust in AI, so its benefits can be used while harm is kept down. The goal is systems that are safe, fair, transparent, sustainable, accountable and ethical.</p>
       <ul>
         <li><strong>International principles</strong>: the OECD AI Principles and the UN report <em>Governing AI for Humanity</em> are "soft law". They are not binding, but they guide governments and organisations, stressing human-centred and ethical AI and international cooperation.</li>
