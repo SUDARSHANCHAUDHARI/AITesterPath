@@ -12,6 +12,7 @@ import {
   checkScript,
   buildRunIndex,
   findCopiedRuns,
+  stripAttribution,
   run,
   FOOTER_MARKER,
 } from "./check-content.mjs";
@@ -148,6 +149,17 @@ test("copied runs of 12 words are found, reworded text is not", () => {
   const own = "An oracle tells the tester what the right outcome should be, so the actual outcome can be judged.";
   assert.equal(findCopiedRuns(own, index).length, 0);
   assert.equal(findCopiedRuns("<p>A test <em>oracle</em> is a source used to determine the expected results to</p>", index).length, 1);
+});
+
+test("only elements marked data-attribution are left out of the copy check", () => {
+  const source = "A test oracle is a source used to determine the expected results to compare with the actual result.";
+  const index = buildRunIndex(source);
+  const run12 = "a test oracle is a source used to determine the expected results to compare";
+  const marked = `<ul><li data-attribution><strong>Authors:</strong> ${run12}</li><li>${run12}</li></ul>`;
+  const stripped = stripAttribution(marked);
+  assert.equal(findCopiedRuns(stripped, index).length, 1);
+  assert.ok(!stripped.includes("Authors"));
+  assert.equal(stripAttribution(`<p data-section="1.1">${run12}</p>`), `<p data-section="1.1">${run12}</p>`);
 });
 
 test("the repository as committed passes", async () => {

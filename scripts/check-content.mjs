@@ -176,6 +176,12 @@ export function words(text) {
     .filter(Boolean);
 }
 
+// Credits quote the syllabus authors' names exactly, so an element marked
+// data-attribution is left out of the copied-text check. Use it only for names.
+export function stripAttribution(html) {
+  return html.replace(/<([a-z][a-z0-9]*)\b[^>]*\bdata-attribution\b[^>]*>[\s\S]*?<\/\1>/gi, " ");
+}
+
 export function buildRunIndex(sourceText, n = COPY_RUN_WORDS) {
   const w = words(sourceText);
   const runs = new Set();
@@ -256,7 +262,7 @@ export async function run(root, { strict = false, syllabusText = null } = {}) {
   for (const rel of pages) {
     const html = await readFile(join(root, rel), "utf8");
     errors.push(...checkPage(html, rel, syl));
-    textsToCheck.push([rel, html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")]);
+    textsToCheck.push([rel, stripAttribution(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " "))]);
   }
 
   const scripts = [
