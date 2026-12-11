@@ -16,6 +16,11 @@ breaks one is not merged.
 4. Write in your own words. Never copy syllabus, glossary or standards text. A short quote is
    allowed only when the exact wording matters, and it must be marked as a quote with its
    section.
+   The learning objective statements are the one planned exception: their exact wording is
+   stored as `statement` in `data/syllabus.json`, credited to ISTQB and the authors. A page
+   may quote one only inside an element marked `data-lo-quote="AI-x.y.z"`, and the validator
+   fails the build unless the text matches the stored statement exactly. Nothing else from
+   the syllabus is quoted this way.
 5. Glossary definitions are reworded, not copied from syllabus section 9.
 6. Never commit the syllabus PDF or its extracted text. Keep them outside the repository.
 

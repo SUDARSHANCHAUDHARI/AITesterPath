@@ -124,6 +124,33 @@ test("pages need known data-section values and the footer", () => {
   assert.ok(errors.some((e) => /footer must include/.test(e)));
 });
 
+test("every examinable objective has a stored statement and hands-on ones do not", () => {
+  for (const [id, lo] of syl.los) {
+    if (lo.examinable) assert.ok(lo.statement && lo.statement.length > 10, `${id} needs a statement`);
+    else assert.equal(lo.statement, null, `${id} is hands-on and should have no statement`);
+  }
+});
+
+test("a learning objective quote must match its stored statement exactly", () => {
+  const footer = `<footer>${FOOTER_MARKER}</footer>`;
+  const exact = syl.los.get("AI-1.1.4").statement;
+  assert.deepEqual(checkPage(`<blockquote data-lo-quote="AI-1.1.4"><p>${exact}</p></blockquote>${footer}`, "p.html", syl), []);
+  const edited = checkPage(`<blockquote data-lo-quote="AI-1.1.4"><p>${exact} and more</p></blockquote>${footer}`, "p.html", syl);
+  assert.ok(edited.some((e) => /does not match the stored statement/.test(e)));
+  const handsOn = checkPage(`<blockquote data-lo-quote="HO-3.1.3"><p>x</p></blockquote>${footer}`, "p.html", syl);
+  assert.ok(handsOn.some((e) => /has no stored statement/.test(e)));
+  const unknown = checkPage(`<blockquote data-lo-quote="AI-9.9.9"><p>x</p></blockquote>${footer}`, "p.html", syl);
+  assert.ok(unknown.some((e) => /has no stored statement/.test(e)));
+});
+
+test("a marked objective quote is left out of the copy check, unmarked copies are not", () => {
+  const source = "intro words here Calculate common ML functional performance metrics from a given set of confusion matrix data and then more";
+  const index = buildRunIndex(source);
+  const statement = syl.los.get("AI-3.3.1").statement;
+  const html = `<blockquote data-lo-quote="AI-3.3.1"><p>${statement}</p></blockquote><p>${statement}</p>`;
+  assert.equal(findCopiedRuns(stripAttribution(html), index).length, 1);
+});
+
 test("unsafe script patterns are rejected and safe DOM code passes", () => {
   const unsafe = [
     "el.innerHTML = q.stem;",
