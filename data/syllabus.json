@@ -2,20 +2,21 @@
   "syllabus": "ISTQB CT-AI",
   "version": "2.0",
   "released": "2026-04-17",
+  "statementSource": "Each statement is the learning objective's wording, quoted as a short extract from the ISTQB CT-AI Syllabus v2.0. Copyright ISTQB and the syllabus authors, who are the source and copyright owners.",
   "chapters": [
     {
       "n": 1,
       "title": "Introduction to Artificial Intelligence",
       "minutes": 120,
       "sections": [
-        { "id": "1.1.1", "title": "AI-Based and Conventional Systems", "lo": "AI-1.1.1", "k": "K2" },
-        { "id": "1.1.2", "title": "Narrow AI, General AI, and Super AI", "lo": "AI-1.1.2", "k": "K2" },
-        { "id": "1.1.3", "title": "Different Types of AI Technologies", "lo": "AI-1.1.3", "k": "K2" },
-        { "id": "1.1.4", "title": "Generative AI", "lo": "AI-1.1.4", "k": "K2" },
-        { "id": "1.1.5", "title": "Hardware for Machine Learning Systems", "lo": "AI-1.1.5", "k": "K2" },
-        { "id": "1.1.6", "title": "Development and Hosting of AI Models", "lo": "AI-1.1.6", "k": "K2" },
-        { "id": "1.1.7", "title": "Machine Learning Development Frameworks", "lo": "AI-1.1.7", "k": "K2" },
-        { "id": "1.1.8", "title": "Regulations and Standards for AI", "lo": "AI-1.1.8", "k": "K2" }
+        { "id": "1.1.1", "title": "AI-Based and Conventional Systems", "lo": "AI-1.1.1", "k": "K2", "statement": "Differentiate between AI-based systems and conventional systems" },
+        { "id": "1.1.2", "title": "Narrow AI, General AI, and Super AI", "lo": "AI-1.1.2", "k": "K2", "statement": "Distinguish between narrow AI, general AI, and super AI" },
+        { "id": "1.1.3", "title": "Different Types of AI Technologies", "lo": "AI-1.1.3", "k": "K2", "statement": "Explain the different types of AI technologies" },
+        { "id": "1.1.4", "title": "Generative AI", "lo": "AI-1.1.4", "k": "K2", "statement": "Explain generative AI" },
+        { "id": "1.1.5", "title": "Hardware for Machine Learning Systems", "lo": "AI-1.1.5", "k": "K2", "statement": "Compare the choices available for hardware to implement machine learning systems" },
+        { "id": "1.1.6", "title": "Development and Hosting of AI Models", "lo": "AI-1.1.6", "k": "K2", "statement": "Compare the options for the development and hosting of AI models" },
+        { "id": "1.1.7", "title": "Machine Learning Development Frameworks", "lo": "AI-1.1.7", "k": "K2", "statement": "Summarize the functionality provided by ML development frameworks" },
+        { "id": "1.1.8", "title": "Regulations and Standards for AI", "lo": "AI-1.1.8", "k": "K2", "statement": "Explain how regulations and standards affect the development and testing of AI-based systems" }
       ]
     },
     {
@@ -23,9 +24,9 @@
       "title": "Quality Characteristics for AI-Based Systems",
       "minutes": 45,
       "sections": [
-        { "id": "2.1.1", "title": "AI-Specific Quality Characteristics", "lo": "AI-2.1.1", "k": "K2" },
-        { "id": "2.1.2", "title": "AI and Safety", "lo": "AI-2.1.2", "k": "K2" },
-        { "id": "2.2.1", "title": "Acceptance Criteria for AI-Based Systems", "lo": "AI-2.2.1", "k": "K2" }
+        { "id": "2.1.1", "title": "AI-Specific Quality Characteristics", "lo": "AI-2.1.1", "k": "K2", "statement": "Classify behaviors of AI-based systems according to the quality characteristics defined in ISO/IEC 25059" },
+        { "id": "2.1.2", "title": "AI and Safety", "lo": "AI-2.1.2", "k": "K2", "statement": "Explain the special considerations that arise when AI is used in safety-related systems" },
+        { "id": "2.2.1", "title": "Acceptance Criteria for AI-Based Systems", "lo": "AI-2.2.1", "k": "K2", "statement": "Give examples of acceptance criteria for AI-based systems" }
       ]
     },
     {
@@ -33,19 +34,19 @@
       "title": "Machine Learning",
       "minutes": 375,
       "sections": [
-        { "id": "3.1.1", "title": "Different Forms of Machine Learning", "lo": "AI-3.1.1", "k": "K2" },
-        { "id": "3.1.2", "title": "Machine Learning Workflow", "lo": "AI-3.1.2", "k": "K2" },
+        { "id": "3.1.1", "title": "Different Forms of Machine Learning", "lo": "AI-3.1.1", "k": "K2", "statement": "Distinguish between the different forms of ML" },
+        { "id": "3.1.2", "title": "Machine Learning Workflow", "lo": "AI-3.1.2", "k": "K2", "statement": "Summarize the workflow used to create an ML system" },
         { "id": "3.1.3", "title": "Hands-on Exercise: Create a Machine Learning Model", "lo": "HO-3.1.3", "k": "H2", "handsOn": true },
-        { "id": "3.1.4", "title": "Pretrained Models, Fine-Tuning, and Retrieval-Augmented Generation", "lo": "AI-3.1.4", "k": "K2" },
-        { "id": "3.2.1", "title": "Activities in Data Preparation", "lo": "AI-3.2.1", "k": "K2" },
+        { "id": "3.1.4", "title": "Pretrained Models, Fine-Tuning, and Retrieval-Augmented Generation", "lo": "AI-3.1.4", "k": "K2", "statement": "Summarize the use of pretrained models, fine-tuning, and retrieval-augmented generation" },
+        { "id": "3.2.1", "title": "Activities in Data Preparation", "lo": "AI-3.2.1", "k": "K2", "statement": "Explain the activities related to data preparation" },
         { "id": "3.2.2", "title": "Hands-on Exercise: Data Preparation", "lo": "HO-3.2.2", "k": "H2", "handsOn": true },
-        { "id": "3.2.3", "title": "Training, Validation, and Test Datasets", "lo": "AI-3.2.3", "k": "K2" },
-        { "id": "3.3.1", "title": "Calculation of ML Functional Performance Metrics", "lo": "AI-3.3.1", "k": "K3" },
+        { "id": "3.2.3", "title": "Training, Validation, and Test Datasets", "lo": "AI-3.2.3", "k": "K2", "statement": "Contrast the use of training, validation, and test datasets in the development of an ML model" },
+        { "id": "3.3.1", "title": "Calculation of ML Functional Performance Metrics", "lo": "AI-3.3.1", "k": "K3", "statement": "Calculate common ML functional performance metrics from a given set of confusion matrix data" },
         { "id": "3.3.2", "title": "Hands-on Exercise: Evaluate an ML Model with Selected Metrics", "lo": "HO-3.3.2", "k": "H2", "handsOn": true },
         { "id": "3.3.3", "title": "Hands-on Exercise: Impact of Model and Dataset Combinations", "lo": "HO-3.3.3", "k": "H2", "handsOn": true },
-        { "id": "3.4.1", "title": "Structure and Working of a Deep Neural Network", "lo": "AI-3.4.1", "k": "K2" },
+        { "id": "3.4.1", "title": "Structure and Working of a Deep Neural Network", "lo": "AI-3.4.1", "k": "K2", "statement": "Explain the structure and working of a deep neural network" },
         { "id": "3.4.2", "title": "Hands-on Exercise: Implementation of a Perceptron", "lo": "HO-3.4.2", "k": "H1", "handsOn": true },
-        { "id": "3.4.3", "title": "Coverage Measures for Neural Networks", "lo": "AI-3.4.3", "k": "K2" }
+        { "id": "3.4.3", "title": "Coverage Measures for Neural Networks", "lo": "AI-3.4.3", "k": "K2", "statement": "Describe the different coverage measures for neural networks" }
       ]
     },
     {
@@ -53,14 +54,14 @@
       "title": "Testing AI-Based Systems",
       "minutes": 195,
       "sections": [
-        { "id": "4.1.1", "title": "Locked and Adaptive AI-Based Systems", "lo": "AI-4.1.1", "k": "K2" },
-        { "id": "4.1.2", "title": "Rationale for a Statistical Approach to Testing AI-Based Systems", "lo": "AI-4.1.2", "k": "K2" },
-        { "id": "4.1.3", "title": "Test Oracles for AI-Based Systems", "lo": "AI-4.1.3", "k": "K2" },
-        { "id": "4.2.1", "title": "Testing Generative AI", "lo": "AI-4.2.1", "k": "K2" },
-        { "id": "4.2.2", "title": "Red Teaming", "lo": "AI-4.2.2", "k": "K3" },
+        { "id": "4.1.1", "title": "Locked and Adaptive AI-Based Systems", "lo": "AI-4.1.1", "k": "K2", "statement": "Compare the testability of locked and adaptive AI-based systems" },
+        { "id": "4.1.2", "title": "Rationale for a Statistical Approach to Testing AI-Based Systems", "lo": "AI-4.1.2", "k": "K2", "statement": "Explain why a statistical approach is often needed when testing AI-based systems" },
+        { "id": "4.1.3", "title": "Test Oracles for AI-Based Systems", "lo": "AI-4.1.3", "k": "K2", "statement": "Explain the challenges and solutions relating to test oracles for AI-based systems" },
+        { "id": "4.2.1", "title": "Testing Generative AI", "lo": "AI-4.2.1", "k": "K2", "statement": "Explain how generative AI can be tested" },
+        { "id": "4.2.2", "title": "Red Teaming", "lo": "AI-4.2.2", "k": "K3", "statement": "Implement red teaming for GenAI systems" },
         { "id": "4.2.3", "title": "Hands-on Exercise: Exploratory Testing of a Large Language Model", "lo": "HO-4.2.3", "k": "H2", "handsOn": true },
-        { "id": "4.3.1", "title": "Test Levels for Machine Learning Systems", "lo": "AI-4.3.1", "k": "K2" },
-        { "id": "4.3.2", "title": "Risk-Based Testing of Machine Learning Systems", "lo": "AI-4.3.2", "k": "K2" }
+        { "id": "4.3.1", "title": "Test Levels for Machine Learning Systems", "lo": "AI-4.3.1", "k": "K2", "statement": "Summarize the test levels used to develop machine learning systems" },
+        { "id": "4.3.2", "title": "Risk-Based Testing of Machine Learning Systems", "lo": "AI-4.3.2", "k": "K2", "statement": "Explain how risk-based testing is applied to machine learning systems" }
       ]
     },
     {
@@ -68,12 +69,12 @@
       "title": "Input Data Testing for Machine Learning Systems",
       "minutes": 180,
       "sections": [
-        { "id": "5.1.1", "title": "Input Data Risks and Mitigations", "lo": "AI-5.1.1", "k": "K2" },
-        { "id": "5.1.2", "title": "Testing for Bias", "lo": "AI-5.1.2", "k": "K2" },
-        { "id": "5.1.3", "title": "Data Pipeline Testing", "lo": "AI-5.1.3", "k": "K2" },
-        { "id": "5.1.4", "title": "Testing for Data Representativeness", "lo": "AI-5.1.4", "k": "K2" },
-        { "id": "5.1.5", "title": "Dataset Constraint Testing", "lo": "AI-5.1.5", "k": "K3" },
-        { "id": "5.1.6", "title": "Label Correctness Testing", "lo": "AI-5.1.6", "k": "K2" },
+        { "id": "5.1.1", "title": "Input Data Risks and Mitigations", "lo": "AI-5.1.1", "k": "K2", "statement": "Give examples of test approaches used for the risk mitigation of input data for a machine learning system" },
+        { "id": "5.1.2", "title": "Testing for Bias", "lo": "AI-5.1.2", "k": "K2", "statement": "Explain how to test for bias" },
+        { "id": "5.1.3", "title": "Data Pipeline Testing", "lo": "AI-5.1.3", "k": "K2", "statement": "Summarize the various forms of data pipeline testing" },
+        { "id": "5.1.4", "title": "Testing for Data Representativeness", "lo": "AI-5.1.4", "k": "K2", "statement": "Explain how to test for data representativeness" },
+        { "id": "5.1.5", "title": "Dataset Constraint Testing", "lo": "AI-5.1.5", "k": "K3", "statement": "Apply dataset constraint testing" },
+        { "id": "5.1.6", "title": "Label Correctness Testing", "lo": "AI-5.1.6", "k": "K2", "statement": "Explain label correctness testing" },
         { "id": "5.1.7", "title": "Hands-on Exercise: Input Data Testing", "lo": "HO-5.1.7", "k": "H2", "handsOn": true }
       ]
     },
@@ -82,16 +83,16 @@
       "title": "Model Testing for Machine Learning Systems",
       "minutes": 225,
       "sections": [
-        { "id": "6.1.1", "title": "Machine Learning Model Risks and Mitigations", "lo": "AI-6.1.1", "k": "K2" },
-        { "id": "6.1.2", "title": "Machine Learning Model Documentation and Review", "lo": "AI-6.1.2", "k": "K2" },
-        { "id": "6.1.3", "title": "ML Functional Performance Testing of Probabilistic ML Systems", "lo": "AI-6.1.3", "k": "K2" },
-        { "id": "6.1.4", "title": "Adversarial Testing of Machine Learning Systems", "lo": "AI-6.1.4", "k": "K2" },
-        { "id": "6.1.5", "title": "Metamorphic Testing", "lo": "AI-6.1.5", "k": "K3" },
+        { "id": "6.1.1", "title": "Machine Learning Model Risks and Mitigations", "lo": "AI-6.1.1", "k": "K2", "statement": "Give examples of test approaches used for risk mitigation of ML models" },
+        { "id": "6.1.2", "title": "Machine Learning Model Documentation and Review", "lo": "AI-6.1.2", "k": "K2", "statement": "Explain the purpose and focus of reviewing ML model documentation" },
+        { "id": "6.1.3", "title": "ML Functional Performance Testing of Probabilistic ML Systems", "lo": "AI-6.1.3", "k": "K2", "statement": "Explain how ML functional performance testing is carried out for probabilistic machine learning systems" },
+        { "id": "6.1.4", "title": "Adversarial Testing of Machine Learning Systems", "lo": "AI-6.1.4", "k": "K2", "statement": "Summarize adversarial testing of machine learning systems" },
+        { "id": "6.1.5", "title": "Metamorphic Testing", "lo": "AI-6.1.5", "k": "K3", "statement": "Use metamorphic testing to derive test cases for a given scenario" },
         { "id": "6.1.6", "title": "Hands-on Exercise: Apply Metamorphic Testing", "lo": "HO-6.1.6", "k": "H2", "handsOn": true },
-        { "id": "6.1.7", "title": "Drift Testing", "lo": "AI-6.1.7", "k": "K2" },
-        { "id": "6.1.8", "title": "Testing for Overfitting and Underfitting", "lo": "AI-6.1.8", "k": "K2" },
-        { "id": "6.1.9", "title": "A/B Testing", "lo": "AI-6.1.9", "k": "K2" },
-        { "id": "6.1.10", "title": "Back-to-Back Testing", "lo": "AI-6.1.10", "k": "K2" }
+        { "id": "6.1.7", "title": "Drift Testing", "lo": "AI-6.1.7", "k": "K2", "statement": "Explain how drift testing is used on operational machine learning systems" },
+        { "id": "6.1.8", "title": "Testing for Overfitting and Underfitting", "lo": "AI-6.1.8", "k": "K2", "statement": "Explain how overfitting and underfitting are detected by testing" },
+        { "id": "6.1.9", "title": "A/B Testing", "lo": "AI-6.1.9", "k": "K2", "statement": "Explain how A/B testing is used in the context of machine learning systems" },
+        { "id": "6.1.10", "title": "Back-to-Back Testing", "lo": "AI-6.1.10", "k": "K2", "statement": "Explain how back-to-back testing is used in the context of machine learning systems" }
       ]
     },
     {
@@ -99,8 +100,8 @@
       "title": "Machine Learning Development Testing",
       "minutes": 30,
       "sections": [
-        { "id": "7.1.1", "title": "Machine Learning Development Risks and Mitigations", "lo": "AI-7.1.1", "k": "K2" },
-        { "id": "7.1.2", "title": "Machine Learning System Deployment Testing", "lo": "AI-7.1.2", "k": "K2" }
+        { "id": "7.1.1", "title": "Machine Learning Development Risks and Mitigations", "lo": "AI-7.1.1", "k": "K2", "statement": "Give examples of test approaches used for risk mitigation of ML development" },
+        { "id": "7.1.2", "title": "Machine Learning System Deployment Testing", "lo": "AI-7.1.2", "k": "K2", "statement": "Explain the various forms of ML system deployment testing" }
       ]
     }
   ]

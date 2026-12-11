@@ -44,6 +44,7 @@ export function indexSyllabus(syllabus) {
         section: s.id,
         chapter: chapter.n,
         examinable: s.handsOn !== true,
+        statement: typeof s.statement === "string" ? s.statement : null,
       });
     }
   }
@@ -151,7 +152,22 @@ export function checkPage(html, file, syl) {
   if (!html.includes(FOOTER_MARKER)) {
     errors.push(`${file}: footer must include "${FOOTER_MARKER}"`);
   }
+  // A quoted learning objective must be the exact stored wording for that objective.
+  for (const m of html.matchAll(LO_QUOTE)) {
+    const lo = syl.los.get(m[2]);
+    if (!lo || !lo.statement) {
+      errors.push(`${file}: data-lo-quote "${m[2]}" has no stored statement`);
+    } else if (plainText(m[3]) !== lo.statement) {
+      errors.push(`${file}: data-lo-quote "${m[2]}" does not match the stored statement`);
+    }
+  }
   return errors;
+}
+
+const LO_QUOTE = /<([a-z][a-z0-9]*)\b[^>]*\bdata-lo-quote="([^"]*)"[^>]*>([\s\S]*?)<\/\1>/gi;
+
+function plainText(html) {
+  return html.replace(/<[^>]*>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/\s+/g, " ").trim();
 }
 
 export function checkScript(src, file) {
@@ -178,8 +194,10 @@ export function words(text) {
 
 // Credits quote the syllabus authors' names exactly, so an element marked
 // data-attribution is left out of the copied-text check. Use it only for names.
+// An element marked data-lo-quote is left out too: checkPage has already required
+// its text to be the exact stored learning objective wording, a credited extract.
 export function stripAttribution(html) {
-  return html.replace(/<([a-z][a-z0-9]*)\b[^>]*\bdata-attribution\b[^>]*>[\s\S]*?<\/\1>/gi, " ");
+  return html.replace(/<([a-z][a-z0-9]*)\b[^>]*\bdata-(?:attribution\b|lo-quote=")[^>]*>[\s\S]*?<\/\1>/gi, " ");
 }
 
 export function buildRunIndex(sourceText, n = COPY_RUN_WORDS) {
