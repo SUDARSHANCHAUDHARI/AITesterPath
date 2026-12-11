@@ -26,7 +26,7 @@ node --test
 ```
 
 The validator checks every question and glossary entry against `data/syllabus.json`, and
-fails on unsafe script patterns. CI runs the same two commands on Node 24.
+fails on unsafe script patterns. CI runs the same two commands on Node 26.
 
 ## Project layout
 

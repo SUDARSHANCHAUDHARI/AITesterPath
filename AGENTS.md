@@ -4,8 +4,8 @@ Guidance for AI coding agents working on **AITesterPath**. Claude Code and Codex
 this file natively.
 
 Stack: static HTML, CSS and vanilla JavaScript (ES modules). No framework, no build step, no
-npm dependencies. Checks run on Node 24 built-ins: `node scripts/check-content.mjs --strict`
-and `node --test`.
+npm dependencies. Checks run on Node built-ins (Node 24 or newer; CI uses 26):
+`node scripts/check-content.mjs --strict` and `node --test`.
 
 ## What this project is
 

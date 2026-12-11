@@ -61,8 +61,8 @@ git clone https://github.com/SUDARSHANCHAUDHARI/AITesterPath.git
 cd AITesterPath
 ```
 
-Requirements: Python 3 (or any static file server) to preview the site, and Node 24 to run the
-checks.
+Requirements: Python 3 (or any static file server) to preview the site, and Node 24 or newer to run
+the checks (CI uses Node 26).
 
 ## Usage
 
@@ -118,7 +118,7 @@ and the mock exam. Content follows CT-AI Syllabus v2.0.
 
 * HTML, CSS and vanilla JavaScript (ES modules), with no framework and no build step
 * Service worker and web app manifest for offline use
-* Node 24 built-ins for the validator and its tests (no npm dependencies)
+* Node built-ins (Node 24 or newer) for the validator and its tests (no npm dependencies)
 * GitHub Actions for CI
 
 ## Contributing
