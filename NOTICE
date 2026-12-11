@@ -16,8 +16,18 @@ The study notes and practice questions are written in our own words and are base
   Authors: Klaudia Dussa-Zieger (chair), Stuart Reid, Vipul Kocher, Qin Liu,
   Jarosław Hryszko, Kyle Alexander Siemens and Werner Henschelchen.
 
-ISTQB and the authors are the source and copyright owners of the syllabus. The syllabus
-itself is not included in this repository. Get it from the official ISTQB website.
+  It builds on Syllabus Version 1.0 (2021), by Klaudia Dussa-Zieger (chair),
+  Vipul Kocher, Qin Liu, Stuart Reid, Kyle Alexander Siemens, Werner Henschelchen
+  and Adam Leon Smith.
+
+ISTQB and the authors are the source and copyright owners of the syllabus. We do not own
+the study material. The syllabus itself is not included in this repository. Get it from
+https://istqb.org/certifications/artificial-inteligence-tester/.
+
+INSPIRATION
+The idea of a free CT-AI study site came from ISTQB-AI-testing by nehasu19
+(https://github.com/nehasu19/ISTQB-AI-testing), which covers syllabus v1.0. No content
+was copied from it.
 
 ISTQB(R) is a registered trademark of the International Software Testing Qualifications
 Board.

@@ -25,6 +25,7 @@ your own browser.
 - [Roadmap / Status](#roadmap--status)
 - [Tech Stack](#tech-stack)
 - [Contributing](#contributing)
+- [Credits and Acknowledgements](#credits-and-acknowledgements)
 - [License](#license)
 - [About](#about)
 
@@ -125,6 +126,25 @@ and the mock exam. Content follows CT-AI Syllabus v2.0.
 Found a mistake? Open an issue with the "Content error" template. Content rules are in
 [GUARDRAILS.md](GUARDRAILS.md) and the workflow in [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 write in your own words, cite the syllabus section, and never paste syllabus or exam text.
+
+## Credits and Acknowledgements
+
+We do not own the study material. The notes and questions are written in our own words and are
+based on the **ISTQB® Certified Tester AI Testing (CT-AI) Syllabus, version 2.0** (released
+17 April 2026). ISTQB® and the syllabus authors are its source and copyright owners.
+
+* **Syllabus v2.0 authors:** Klaudia Dussa-Zieger (chair), Stuart Reid, Vipul Kocher, Qin Liu,
+  Jarosław Hryszko, Kyle Alexander Siemens and Werner Henschelchen.
+* **Syllabus v1.0 authors (2021), on which v2.0 builds:** Klaudia Dussa-Zieger (chair), Vipul
+  Kocher, Qin Liu, Stuart Reid, Kyle Alexander Siemens, Werner Henschelchen and Adam Leon Smith.
+* **Reviewers:** the many reviewers named in the syllabus's acknowledgements.
+
+The syllabus is not included in this repository. Get it free from the
+[ISTQB® CT-AI page](https://istqb.org/certifications/artificial-inteligence-tester/).
+
+The idea of a free CT-AI study site came from
+[ISTQB-AI-testing](https://github.com/nehasu19/ISTQB-AI-testing) by nehasu19, which covers
+syllabus v1.0. No content was copied from it.
 
 ## License
 
