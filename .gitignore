@@ -1,15 +1,36 @@
-# Planning files (local only)
+# Planning and status files (local only)
 .flow/
+REPO_STATUS.md
+CLAUDE.local.md
 
 # Syllabus copies: never commit ISTQB documents or their extracted text
 syllabus/
 *.pdf
 *.syllabus.txt
+/*.txt
 
 # Local credentials / config
 .env
 .env.*
 !.env.example
+.claude-plugin-config.json
+secrets.json
+credentials*.json
+service-account*.json
+google-services*.json
+
+# Keys and signing
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+local.properties
+keystore.properties
+signing.properties
 
 # Dependencies and logs
 node_modules/
