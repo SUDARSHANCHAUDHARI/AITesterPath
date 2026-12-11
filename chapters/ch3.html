@@ -29,7 +29,7 @@
     <h1>Chapter 3: Machine Learning</h1>
     <p class="lede">How machine learning works, from the kinds of learning and the workflow to data preparation, the metrics you must be able to calculate, and what is inside a neural network. The longest chapter: about 375 minutes in the syllabus, including hands-on exercises.</p>
     <p><a class="button" href="../practice.html?ch=3">Practise Chapter 3</a></p>
-    <p class="source-note">Read this chapter alongside the <a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">official ISTQB® CT-AI Syllabus v2.0</a>, free from ISTQB®. The section numbers below match it.</p>
+    <p class="source-note">Read this chapter alongside the <a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">official ISTQB® CT-AI Syllabus v2.0</a>, free from ISTQB®. The section numbers below match it, and the shaded line under each topic quotes its official learning objective, © ISTQB® and the syllabus authors.</p>
 
     <nav aria-label="Topics in this chapter">
       <ol>
@@ -48,6 +48,7 @@
     <section id="s3-1-1" data-section="3.1.1">
       <h2>Forms of machine learning</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §3.1.1 · AI-3.1.1 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-3.1.1"><p>Distinguish between the different forms of ML</p></blockquote>
       <p>There are three families. Which one fits depends on the data you have and the task.</p>
       <ul>
         <li><strong>Supervised learning</strong> trains on <em>labelled</em> data: every input comes with the right answer, such as a photo tagged "dog". The model learns to map inputs to outputs. Two kinds:
@@ -72,6 +73,7 @@
     <section id="s3-1-2" data-section="3.1.2">
       <h2>The ML workflow</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §3.1.2 · AI-3.1.2 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-3.1.2"><p>Summarize the workflow used to create an ML system</p></blockquote>
       <p>The syllabus describes these activities. They are shown in order, but in practice you loop back and repeat them.</p>
       <ol>
         <li><strong>Understand the objectives.</strong> Stakeholders agree what the model is for, and acceptance criteria are set, including the ML functional performance metrics.</li>
@@ -95,6 +97,7 @@
     <section id="s3-1-4" data-section="3.1.4">
       <h2>Pretrained models, fine-tuning and RAG</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §3.1.4 · AI-3.1.4 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-3.1.4"><p>Summarize the use of pretrained models, fine-tuning, and retrieval-augmented generation</p></blockquote>
       <p>Training a model from nothing is expensive and slow, so teams often start from a pretrained one.</p>
       <ul>
         <li><strong>Fine-tuning</strong> trains a pretrained neural network further on data for the new task. It needs far less data and effort than starting from scratch. You can retrain the whole network, only some layers (usually those near the output), or extra layers added on top, then evaluate and fine-tune again until it meets the acceptance criteria. It works best when the new task is close to the original: a cat-breed classifier adapts well to dog breeds, but badly to recognising spoken accents.</li>
@@ -106,6 +109,7 @@
     <section id="s3-2-1" data-section="3.2.1">
       <h2>Data preparation</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §3.2.1 · AI-3.2.1 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-3.2.1"><p>Explain the activities related to data preparation</p></blockquote>
       <p>Data preparation usually takes more effort than any other part of the workflow, and if live data differs a lot from the training data, the model's performance and safety assumptions may no longer hold. It is tied closely to the <strong>data pipeline</strong>, which turns raw data into something the model can use, both for training and for predictions.</p>
       <div class="table-wrap">
         <table>
@@ -125,6 +129,7 @@
     <section id="s3-2-3" data-section="3.2.3">
       <h2>Training, validation and test datasets</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §3.2.3 · AI-3.2.3 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-3.2.3"><p>Contrast the use of training, validation, and test datasets in the development of an ML model</p></blockquote>
       <p>You need three equivalent sets of data, for example drawn at random from one representative dataset:</p>
       <ul>
         <li><strong>Training dataset</strong>: to train the model.</li>
@@ -145,6 +150,7 @@
     <section id="s3-3-1" data-section="3.3.1">
       <h2>Calculating ML functional performance metrics</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §3.3.1 · AI-3.3.1 (K3)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-3.3.1"><p>Calculate common ML functional performance metrics from a given set of confusion matrix data</p></blockquote>
       <p>This is a K3 objective: expect to calculate these in the exam. A classifier's predictions fall into four groups, shown in a <strong>confusion matrix</strong>:</p>
       <div class="table-wrap">
         <table>
@@ -181,6 +187,7 @@
     <section id="s3-4-1" data-section="3.4.1">
       <h2>How a deep neural network works</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §3.4.1 · AI-3.4.1 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-3.4.1"><p>Explain the structure and working of a deep neural network</p></blockquote>
       <p>Neural networks were first inspired by the brain's connected neurons. The earliest, the single-layer <strong>perceptron</strong>, is a binary classifier for problems that a straight line can separate, such as spam versus not spam. Most networks today are <strong>deep</strong>: they have several layers. A fully connected deep network can be seen as a multi-layer perceptron.</p>
       <ul>
         <li>The <strong>input layer</strong> takes the inputs, for example pixel values.</li>
@@ -201,6 +208,7 @@
     <section id="s3-4-3" data-section="3.4.3">
       <h2>Coverage measures for neural networks</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §3.4.3 · AI-3.4.3 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-3.4.3"><p>Describe the different coverage measures for neural networks</p></blockquote>
       <p>A neural network has no coded paths to cover; its behaviour comes from learned weights, biases and activations. So there are special coverage measures for how much of the network your tests have exercised:</p>
       <ul>
         <li><strong>Neuron coverage</strong>: the share of neurons whose output goes above a set threshold during testing.</li>

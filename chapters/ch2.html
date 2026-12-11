@@ -29,7 +29,7 @@
     <h1>Chapter 2: Quality Characteristics for AI-Based Systems</h1>
     <p class="lede">The extra quality characteristics that apply to AI, why AI makes safety harder, and what acceptance criteria look like when "always correct" is not possible. About 45 minutes in the syllabus.</p>
     <p><a class="button" href="../practice.html?ch=2">Practise Chapter 2</a></p>
-    <p class="source-note">Read this chapter alongside the <a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">official ISTQB® CT-AI Syllabus v2.0</a>, free from ISTQB®. The section numbers below match it.</p>
+    <p class="source-note">Read this chapter alongside the <a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">official ISTQB® CT-AI Syllabus v2.0</a>, free from ISTQB®. The section numbers below match it, and the shaded line under each topic quotes its official learning objective, © ISTQB® and the syllabus authors.</p>
 
     <nav aria-label="Topics in this chapter">
       <ol>
@@ -42,6 +42,7 @@
     <section id="s2-1-1" data-section="2.1.1">
       <h2>AI-specific quality characteristics</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §2.1.1 · AI-2.1.1 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-2.1.1"><p>Classify behaviors of AI-based systems according to the quality characteristics defined in ISO/IEC 25059</p></blockquote>
       <p>You already know the ISO/IEC 25010 software quality model. <strong>ISO/IEC 25059</strong> extends it for AI. It looks at two views, <strong>product quality</strong> (the system itself) and <strong>quality in use</strong> (the effect on the people using it), and it adds or changes the characteristics below. For a tester they shape the test objectives, the acceptance criteria and how results are judged.</p>
       <div class="table-wrap">
         <table>
@@ -67,6 +68,7 @@
     <section id="s2-1-2" data-section="2.1.2">
       <h2>AI and safety</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §2.1.2 · AI-2.1.2 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-2.1.2"><p>Explain the special considerations that arise when AI is used in safety-related systems</p></blockquote>
       <p>A safety-related system is one that could hurt people or damage property or the environment. Building and testing such systems is hard but possible with conventional software. AI adds five extra problems:</p>
       <ul>
         <li><strong>Specifications.</strong> Conventional safety requirements are written for the whole system and refined until they can be coded. AI requirements often start as a vague goal, and the detail comes from the training data instead of being written down. That leaves weak traceability from requirement to implementation.</li>
@@ -80,6 +82,7 @@
     <section id="s2-2-1" data-section="2.2.1">
       <h2>Acceptance criteria for AI-based systems</h2>
       <p class="question-ref"><a href="https://istqb.org/certifications/artificial-inteligence-tester/" rel="noopener noreferrer">Syllabus v2.0</a> §2.2.1 · AI-2.2.1 (K2)</p>
+      <blockquote class="lo-quote" data-lo-quote="AI-2.2.1"><p>Give examples of acceptance criteria for AI-based systems</p></blockquote>
       <p>Acceptance criteria should cover both functional and non-functional quality. For AI they are usually <strong>statistical, probabilistic or based on a threshold</strong>, not a simple pass or fail, because an AI system is not expected to be right every time.</p>
       <p>The syllabus gives example criteria for each characteristic above and for safety. These are our own examples of the same kind; what matters is that each one is measurable:</p>
       <div class="table-wrap">
