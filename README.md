@@ -4,7 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Syllabus](https://img.shields.io/badge/CT--AI%20Syllabus-v2.0-1b4a6b.svg)](#overview)
 [![PWA](https://img.shields.io/badge/PWA-works%20offline-5a0fc8.svg)](#how-it-works)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](#roadmap--status)
+[![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](#roadmap--status)
+[![Live site](https://img.shields.io/badge/Live-site-green.svg)](https://sudarshanchaudhari.github.io/AITesterPath/)
 
 > Free, unofficial study notes and practice questions for the ISTQB® CT-AI exam, Syllabus v2.0.
 
@@ -12,6 +13,8 @@ AITesterPath is a small static website for testers preparing for the ISTQB® Cer
 Testing (CT-AI) exam. It explains each syllabus chapter in plain language and lets you check
 yourself with practice questions. It works offline once loaded and keeps no data anywhere but
 your own browser.
+
+**Live site:** <https://sudarshanchaudhari.github.io/AITesterPath/>
 
 ## Table of Contents
 
@@ -110,6 +113,11 @@ scripts/check-content.mjs        validator
 ```
 
 ## Roadmap / Status
+
+**v0.2.0** (current): public on GitHub Pages; credits and acknowledgements for ISTQB® and the
+syllabus authors; links to the official syllabus from every chapter; the official wording of
+each of the 43 learning objectives quoted under its topic; sharper validator script checks;
+CI on Node 26.
 
 **v0.1.0**: all seven chapters of study notes, 92 practice questions, the glossary, flashcards
 and the mock exam. Content follows CT-AI Syllabus v2.0.
