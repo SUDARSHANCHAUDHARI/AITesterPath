@@ -170,10 +170,35 @@ function plainText(html) {
   return html.replace(/<[^>]*>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/\s+/g, " ").trim();
 }
 
+// XML namespace identifiers, needed for createElementNS. They are names, not requests,
+// and are allowed only as an exact quoted string, so a longer URL built on them still fails.
+const ALLOWED_NAMESPACES = ["http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"];
+
+// Remove a // comment, full-line or trailing, but never a // inside a string literal
+// such as 'https://…', so an external URL in code is still caught.
+export function stripLineComment(line) {
+  let quote = null;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quote) {
+      if (ch === "\\") i++;
+      else if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'" || ch === "`") {
+      quote = ch;
+    } else if (ch === "/" && line[i + 1] === "/") {
+      return line.slice(0, i);
+    }
+  }
+  return line;
+}
+
 export function checkScript(src, file) {
   const errors = [];
   src.split("\n").forEach((line, i) => {
-    const code = line.replace(/^\s*\/\/.*$/, "");
+    let code = stripLineComment(line);
+    for (const ns of ALLOWED_NAMESPACES) {
+      for (const q of ['"', "'", "`"]) code = code.split(q + ns + q).join(q + q);
+    }
     for (const [re, label] of BANNED_SCRIPT_PATTERNS) {
       if (re.test(code)) errors.push(`${file}:${i + 1}: ${label} is not allowed`);
     }
