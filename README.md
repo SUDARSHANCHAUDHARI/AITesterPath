@@ -1,5 +1,11 @@
 # AITesterPath
 
+[![CI](https://github.com/SUDARSHANCHAUDHARI/AITesterPath/actions/workflows/ci.yml/badge.svg)](https://github.com/SUDARSHANCHAUDHARI/AITesterPath/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Syllabus](https://img.shields.io/badge/CT--AI%20Syllabus-v2.0-1b4a6b.svg)](#overview)
+[![PWA](https://img.shields.io/badge/PWA-works%20offline-5a0fc8.svg)](#how-it-works)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](#roadmap--status)
+
 > Free, unofficial study notes and practice questions for the ISTQB® CT-AI exam, Syllabus v2.0.
 
 AITesterPath is a small static website for testers preparing for the ISTQB® Certified Tester AI
@@ -7,11 +13,32 @@ Testing (CT-AI) exam. It explains each syllabus chapter in plain language and le
 yourself with practice questions. It works offline once loaded and keeps no data anywhere but
 your own browser.
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [How It Works](#how-it-works)
+- [Development](#development)
+- [Project Structure](#project-structure)
+- [Roadmap / Status](#roadmap--status)
+- [Tech Stack](#tech-stack)
+- [Contributing](#contributing)
+- [License](#license)
+- [About](#about)
+
+## Overview
+
+The CT-AI exam covers seven chapters, from what AI is through to testing machine learning
+systems and using AI in testing. AITesterPath is for testers who want short, readable notes
+on each chapter and enough practice questions to find their weak spots before the exam.
+
 **Not affiliated with ISTQB.** The ISTQB® name is a registered trademark of the International
 Software Testing Qualifications Board. All notes, questions and definitions here are our own
 wording. Read the official syllabus alongside them.
 
-## What is in it
+## Features
 
 | Part | What it gives you |
 | --- | --- |
@@ -24,17 +51,38 @@ wording. Read the official syllabus alongside them.
 Practice answers are saved in your browser's local storage so you can come back to what you
 missed. The glossary, flashcards and mock exam store nothing. See `privacy.html`.
 
-## Run it locally
+## Installation
 
-No build step and no dependencies. Serve the folder with any static server:
+No build step and no dependencies.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/AITesterPath.git
+cd AITesterPath
+```
+
+Requirements: Python 3 (or any static file server) to preview the site, and Node 24 to run the
+checks.
+
+## Usage
+
+Serve the folder with any static server:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:8000/>.
+Then open <http://127.0.0.1:8000/> and start with the "Start here" page.
 
-## Check it
+## How It Works
+
+* **Plain static pages.** Each chapter is an HTML page; questions and glossary terms are JSON
+  files under `data/` that small vanilla JavaScript modules load and render.
+* **Offline.** A service worker (`sw.js`) caches the site's pages and data files on the first
+  visit, so it keeps working without a connection. `manifest.webmanifest` lets you install it.
+* **Local progress only.** `js/progress.js` is the only script that uses local storage, and
+  only for chapter practice answers. Nothing is sent anywhere.
+
+## Development
 
 ```bash
 node scripts/check-content.mjs --strict   # content validator, as CI runs it; fails when an objective has fewer than 2 questions
@@ -46,7 +94,7 @@ The validator checks the question and glossary files against the syllabus map in
 With `--syllabus <path to a local text copy>` it also flags any run of 12 or more words copied
 from the syllabus. The syllabus itself is never committed.
 
-## Layout
+## Project Structure
 
 ```
 index.html, start-here.html, glossary.html, flashcards.html, mock.html, practice.html, privacy.html
@@ -60,13 +108,51 @@ sw.js, manifest.webmanifest      offline support
 scripts/check-content.mjs        validator
 ```
 
+## Roadmap / Status
+
+**v0.1.0**: all seven chapters of study notes, 92 practice questions, the glossary, flashcards
+and the mock exam. Content follows CT-AI Syllabus v2.0.
+
+## Tech Stack
+
+* HTML, CSS and vanilla JavaScript (ES modules), with no framework and no build step
+* Service worker and web app manifest for offline use
+* Node 24 built-ins for the validator and its tests (no npm dependencies)
+* GitHub Actions for CI
+
 ## Contributing
 
 Found a mistake? Open an issue with the "Content error" template. Content rules are in
 [GUARDRAILS.md](GUARDRAILS.md) and the workflow in [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 write in your own words, cite the syllabus section, and never paste syllabus or exam text.
 
-## Licence
+## License
 
-Code and content are released under the [MIT licence](LICENSE). See [NOTICE](NOTICE) for the
-trademark and syllabus acknowledgements.
+MIT — see [LICENSE](LICENSE). See [NOTICE](NOTICE) for the trademark and syllabus
+acknowledgements.
+
+---
+
+## About
+
+I'm Sudarshan Kishor Chaudhari, a Senior Quality Engineer, Test Automation specialist, and AI systems builder based in Bangkok, Thailand.
+
+I have 13+ years of experience in software quality engineering, working across SaaS, fintech, gaming, web, mobile, cloud, and digital signage platforms. My background combines hands-on test automation with QA leadership, test strategy, CI/CD, release quality, production investigation, and cross-platform validation.
+
+Alongside my professional QA career, I run [SudarshanTechLabs](https://sudarshantechlabs.com/), my independent engineering and product lab where I design, build, test, and ship software across Android, web, AI, cybersecurity, developer tooling, and cross-platform applications.
+
+### What I work on
+
+- ⚙️ **Quality Engineering & Test Automation** — Playwright, Selenium, Cypress, Appium, API testing, automation frameworks, end-to-end testing, CI/CD, release gates, GitHub Actions, risk-based testing, and production validation
+- 🤖 **AI Systems & Automation** — AI agents, multi-agent orchestration, MCP servers, AI-assisted QA, prompt tooling, developer workflows, automation systems, and Claude Code plugins
+- 📱 **Mobile & Cross-Platform Applications** — Android applications built with Kotlin and Jetpack Compose, Google Play releases, automated build and publishing pipelines, and cross-platform development spanning iOS, web, Windows, and macOS
+- 🌐 **Web Applications & Platforms** — Full-stack applications using Next.js, TypeScript, Firebase, Cloudflare, REST APIs, and modern web infrastructure
+- 🛠️ **Developer Tooling & CLI Engineering** — Rust, Python, TypeScript, CLI utilities, multi-repository tooling, build automation, release tooling, and engineering productivity systems
+- 🛡️ **Cybersecurity & Observability** — Threat detection, log analysis, security auditing, vulnerability assessment, monitoring, and security-focused developer tools
+- 📺 **Digital Signage & Device Platforms** — Content validation, playback testing, device compatibility, production investigation, monitoring, and QA across diverse hardware and operating-system environments
+
+My work sits at the intersection of quality engineering, automation, AI, and software development. I approach products with a QA mindset from the beginning: understanding failure modes, designing for testability, automating repetitive work, and building release confidence into the engineering process.
+
+Through SudarshanTechLabs, I also build products and tools from idea to production, covering architecture, development, testing, CI/CD, release automation, monitoring, and ongoing maintenance.
+
+🌐 [sudarshantechlabs.com](https://sudarshantechlabs.com/) · 💼 [LinkedIn](https://linkedin.com/in/sudarshan-chaudhari) · 🐙 [GitHub](https://github.com/SUDARSHANCHAUDHARI) · ✉️ [sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
