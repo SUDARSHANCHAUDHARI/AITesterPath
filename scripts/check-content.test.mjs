@@ -13,6 +13,7 @@ import {
   buildRunIndex,
   findCopiedRuns,
   stripAttribution,
+  stripLineComment,
   run,
   FOOTER_MARKER,
 } from "./check-content.mjs";
@@ -166,6 +167,21 @@ test("unsafe script patterns are rejected and safe DOM code passes", () => {
   }
   const safe = "const p = document.createElement('p');\np.textContent = q.stem;\n// innerHTML is banned\nfetch('data/glossary.json');";
   assert.deepEqual(checkScript(safe, "js/x.js"), []);
+});
+
+test("trailing comments and the SVG namespace are not false positives", () => {
+  assert.deepEqual(checkScript("p.textContent = x; // never use innerHTML here", "js/x.js"), []);
+  assert.deepEqual(checkScript('const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");', "js/x.js"), []);
+  assert.deepEqual(checkScript("const NS = 'http://www.w3.org/1999/xlink'; // xlink", "js/x.js"), []);
+});
+
+test("a // inside a string is not a comment, so URLs and code after it are still caught", () => {
+  assert.equal(checkScript("fetch('https://example.com/a.json'); // load", "js/x.js").length, 1);
+  assert.equal(checkScript('const u = "http://evil.test"; el.innerHTML = u;', "js/x.js").length, 2);
+  assert.equal(checkScript("const s = 'a // b'; el.innerHTML = s;", "js/x.js").length, 1);
+  assert.equal(checkScript("fetch(`https://${host}/x`);", "js/x.js").length, 1);
+  assert.equal(checkScript('fetch("http://www.w3.org/2000/svg/extra");', "js/x.js").length, 1);
+  assert.equal(stripLineComment("a = 'it\\'s // not' // yes"), "a = 'it\\'s // not' ");
 });
 
 test("copied runs of 12 words are found, reworded text is not", () => {
